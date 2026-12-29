@@ -1,0 +1,2391 @@
+
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEON MAKER — Giải Pháp Digital Marketing Toàn Diện</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#F0F5FF',
+              100: '#E0EBFF',
+              200: '#C2D7FF',
+              500: '#2E6BFF',
+              600: '#1E5EFF',
+              700: '#1749CC',
+              900: '#0D1526',
+            },
+            surface: {
+              DEFAULT: '#FCFDFF',
+              muted: '#F4F7FB',
+              border: '#E5EAF2',
+            },
+            ink: {
+              900: '#111827',
+              700: '#334155',
+              500: '#5A677D',
+            }
+          },
+          boxShadow: {
+            'soft': '0 14px 40px -12px rgba(13, 21, 38, 0.08), 0 2px 6px rgba(13, 21, 38, 0.03)',
+            'card': '0 6px 24px -6px rgba(13, 21, 38, 0.06), 0 1px 3px rgba(13, 21, 38, 0.03)',
+            'float': '0 18px 42px -10px rgba(30, 94, 255, 0.16), 0 4px 12px rgba(13, 21, 38, 0.04)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #111827;
+      background-color: #FCFDFF;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    }
+
+    /* Warm-Atmospheric Editorial Mesh (Organic, Not Sterile) */
+    .hero-mesh {
+      background:
+        radial-gradient(ellipse 68% 60% at 82% 28%, rgba(186, 214, 255, 0.52) 0%, rgba(224, 235, 255, 0.18) 52%, transparent 100%),
+        radial-gradient(ellipse 52% 48% at 14% 18%, rgba(224, 231, 255, 0.48) 0%, transparent 70%),
+        radial-gradient(ellipse 45% 40% at 52% 88%, rgba(254, 243, 199, 0.32) 0%, transparent 72%),
+        linear-gradient(180deg, #F8FAFF 0%, #F2F6FE 65%, #FCFDFF 100%);
+    }
+
+    .inner-hero-mesh {
+      background:
+        radial-gradient(ellipse 60% 70% at 88% 20%, rgba(199, 219, 255, 0.45) 0%, transparent 70%),
+        radial-gradient(ellipse 45% 55% at 12% 85%, rgba(254, 243, 199, 0.28) 0%, transparent 72%),
+        linear-gradient(180deg, #F7FAFF 0%, #F3F6FC 100%);
+    }
+
+    /* Unified Deep Midnight Surface */
+    .midnight-surface {
+      background:
+        radial-gradient(ellipse 70% 60% at 85% 15%, rgba(30, 94, 255, 0.22) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 50% at 15% 90%, rgba(13, 148, 136, 0.14) 0%, transparent 65%),
+        #0D1526;
+    }
+
+    /* Primary Button Silk Gradient */
+    .btn-primary {
+      background: linear-gradient(135deg, #1E5EFF 0%, #2F6EFF 100%);
+      box-shadow: 0 8px 20px -6px rgba(30, 94, 255, 0.42);
+      transition: transform 0.22s var(--ease-out-expo), box-shadow 0.22s ease, filter 0.22s ease;
+    }
+    .btn-primary:hover {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px -6px rgba(30, 94, 255, 0.5);
+    }
+    .btn-primary:active {
+      transform: translateY(0) scale(0.985);
+    }
+
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 0%;
+      background: linear-gradient(90deg, #1E5EFF, #14B8A6);
+      z-index: 60;
+      transition: width 80ms linear;
+    }
+
+    /* Smooth Page View Transition */
+    .page-view {
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    .page-view.active-page {
+      display: block;
+      animation: pageEnter 0.45s var(--ease-out-expo) forwards;
+    }
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(6px); }
+    }
+    @keyframes drawLine {
+      from { stroke-dashoffset: 420; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    .animate-float-slow { animation: floatSlow 6s ease-in-out infinite; }
+    .animate-float-reverse { animation: floatReverse 6.8s ease-in-out infinite; }
+    .chart-path-animate {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 0;
+      animation: drawLine 1.4s var(--ease-out-expo) forwards;
+    }
+
+    .nav-link {
+      position: relative;
+      transition: color 0.2s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -23px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #1E5EFF, #38BDF8);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.3s var(--ease-out-expo);
+    }
+    .nav-link.active {
+      color: #1E5EFF;
+      font-weight: 600;
+    }
+    .nav-link.active::after,
+    .nav-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    /* Unified Tactile Card Motion */
+    .unified-card {
+      transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s var(--ease-out-expo), border-color 0.25s ease;
+    }
+    .unified-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 22px 44px -14px rgba(30, 94, 255, 0.13), 0 4px 12px rgba(13, 21, 38, 0.04);
+      border-color: rgba(30, 94, 255, 0.26);
+    }
+
+    .modal-overlay {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      transform: translateY(14px) scale(0.975);
+      transition: transform 0.35s var(--ease-out-expo);
+    }
+    .modal-overlay.open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    .chart-point { cursor: pointer; transition: r 0.2s ease, fill 0.2s ease; }
+    .chart-point:hover { r: 6; }
+
+    #toast-container {
+      transition: transform 0.35s var(--ease-out-expo), opacity 0.3s ease;
+    }
+
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s var(--ease-out-expo), opacity 0.25s ease;
+      opacity: 0;
+    }
+    .faq-item.open .faq-content {
+      max-height: 260px;
+      opacity: 1;
+    }
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Floating Chat Bubble Widget */
+    .chat-popover {
+      opacity: 0;
+      transform: translateY(14px) scale(0.95);
+      pointer-events: none;
+      transform-origin: bottom right;
+      transition: opacity 0.28s var(--ease-out-expo), transform 0.32s var(--ease-out-expo);
+    }
+    .chat-popover.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    @keyframes pingSoft {
+      0% { transform: scale(1); opacity: 0.75; }
+      75%, 100% { transform: scale(1.7); opacity: 0; }
+    }
+    .chat-ping {
+      animation: pingSoft 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+  </style>
+</head>
+<body class="selection:bg-brand-100 selection:text-brand-700 min-h-screen flex flex-col">
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- STICKY HEADER -->
+  <header id="main-header" class="sticky top-0 z-50 bg-white/85 backdrop-blur-lg border-b border-surface-border/80 transition-shadow duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-[72px]">
+        <!-- Brand Logo -->
+        <a href="#/" data-route="home" class="route-link flex items-center gap-2.5 group focus:outline-none">
+          <div class="w-9 h-9 rounded-xl btn-primary flex items-center justify-center group-hover:scale-105 transition-transform duration-200">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4.5 18.5V6.5L10.5 13.5V6.5M14 18.5L17.5 6.5L21 18.5M15.2 14.5H19.8" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="font-display text-[19px] font-extrabold tracking-tight text-brand-600">NEON MAKER</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-9" aria-label="Điều hướng chính">
+          <a href="#/" data-route="home" class="route-link nav-link active text-[15px] text-ink-700 hover:text-brand-600" data-i18n="nav_home">Trang chủ</a>
+          <a href="#/services" data-route="services" class="route-link nav-link text-[15px] text-ink-700 hover:text-brand-600" data-i18n="nav_services">Dịch vụ</a>
+          <a href="#/news" data-route="news" class="route-link nav-link text-[15px] text-ink-700 hover:text-brand-600" data-i18n="nav_news">Tin tức</a>
+          <a href="#/contact" data-route="contact" class="route-link nav-link text-[15px] text-ink-700 hover:text-brand-600" data-i18n="nav_contact">Liên hệ</a>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="hidden md:flex items-center gap-4">
+          <button id="header-cta-btn" type="button" class="btn-primary px-5 py-2.5 rounded-xl text-white text-sm font-semibold" data-i18n="nav_cta">
+            Nhận tư vấn
+          </button>
+          <div class="flex items-center text-xs font-semibold border-l border-surface-border pl-3.5 gap-2" role="group" aria-label="Chọn ngôn ngữ">
+            <button id="lang-vn" type="button" class="lang-btn text-ink-900 font-bold transition-colors">VN</button>
+            <span class="text-slate-300">|</span>
+            <button id="lang-en" type="button" class="lang-btn text-slate-400 hover:text-ink-700 transition-colors">EN</button>
+          </div>
+        </div>
+
+        <!-- Mobile Menu Controls -->
+        <div class="flex md:hidden items-center gap-3">
+          <button id="mobile-lang-toggle" type="button" class="px-2.5 py-1.5 rounded-lg border border-surface-border text-xs font-bold text-ink-700 bg-white">VN</button>
+          <button id="mobile-menu-btn" type="button" class="p-2 rounded-lg text-ink-700 hover:bg-surface-muted transition-colors" aria-label="Mở menu">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-surface-border px-4 pt-2 pb-5 shadow-lg">
+      <div class="flex flex-col space-y-1">
+        <a href="#/" data-route="home" class="route-link mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-semibold text-brand-600 bg-brand-50" data-i18n="nav_home">Trang chủ</a>
+        <a href="#/services" data-route="services" class="route-link mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-medium text-ink-700 hover:bg-surface-muted" data-i18n="nav_services">Dịch vụ</a>
+        <a href="#/news" data-route="news" class="route-link mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-medium text-ink-700 hover:bg-surface-muted" data-i18n="nav_news">Tin tức</a>
+        <a href="#/contact" data-route="contact" class="route-link mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-medium text-ink-700 hover:bg-surface-muted" data-i18n="nav_contact">Liên hệ</a>
+        <button id="mobile-cta-btn" type="button" class="mt-2 w-full py-2.5 rounded-xl btn-primary text-white text-sm font-semibold" data-i18n="nav_cta">
+          Nhận tư vấn
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- ========================================================== -->
+    <!-- PAGE 1: TRANG CHỦ (HOME - CLEAN HERO LANDING)              -->
+    <!-- ========================================================== -->
+    <div id="page-home" class="page-view active-page">
+      <section id="home" class="hero-mesh relative overflow-hidden pt-14 pb-20 lg:pt-20 lg:pb-24 min-h-[calc(100vh-72px)] flex items-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+            <!-- Hero Left Content -->
+            <div class="lg:col-span-6 space-y-6">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-sm border border-brand-200/80 text-brand-600 text-xs font-bold tracking-wider uppercase shadow-sm">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+                </svg>
+                <span data-i18n="hero_badge">DIGITAL MARKETING AGENCY</span>
+              </div>
+
+              <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-ink-900 leading-[1.13] tracking-tight" data-i18n="hero_title">
+                Giải Pháp Digital Marketing Toàn Diện
+              </h1>
+
+              <p class="text-base sm:text-lg text-ink-500 leading-relaxed max-w-xl" data-i18n="hero_subtitle">
+                Đồng hành cùng doanh nghiệp bứt phá doanh thu với chiến lược đa kênh, tối ưu chuyển đổi và công nghệ dữ liệu.
+              </p>
+
+              <!-- Hero CTA Buttons -->
+              <div class="flex flex-wrap items-center gap-3.5 pt-1">
+                <a href="#/services" data-route="services" class="route-link btn-primary group inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-white text-[15px] font-semibold">
+                  <span data-i18n="hero_btn_primary">Khám phá dịch vụ</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"></i>
+                </a>
+                <a href="#/contact" data-route="contact" id="hero-contact-btn" class="route-link inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/90 hover:bg-white active:scale-[0.985] text-ink-900 text-[15px] font-semibold border border-surface-border shadow-sm transition-all duration-200" data-i18n="hero_btn_secondary">
+                  Liên hệ ngay
+                </a>
+              </div>
+
+              <!-- Strategic Partners Strip -->
+              <div class="pt-7 mt-4 border-t border-surface-border/90">
+                <p class="text-[11px] font-bold tracking-[0.09em] text-ink-500 uppercase mb-4" data-i18n="hero_partners_label">
+                  ĐỐI TÁC CHIẾN LƯỢC CỦA 200+ DOANH NGHIỆP
+                </p>
+                <div class="flex flex-wrap items-center gap-x-7 gap-y-3 text-ink-500">
+                  <div class="flex flex-col items-center opacity-75 hover:opacity-100 transition-opacity">
+                    <svg width="24" height="22" viewBox="0 0 28 24" fill="none" class="text-ink-700">
+                      <path d="M14 22C14 22 4 16.5 4 8.5C4 5 7 3 10.5 3C12.2 3 13.4 3.8 14 4.8C14.6 3.8 15.8 3 17.5 3C21 3 24 5 24 8.5C24 16.5 14 22 14 22Z" stroke="currentColor" stroke-width="2" fill="none"/>
+                      <path d="M9.5 9L14 15.5L18.5 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="text-[9px] font-bold tracking-wider mt-0.5">VINAGROUP</span>
+                  </div>
+                  <div class="flex flex-col items-center opacity-75 hover:opacity-100 transition-opacity">
+                    <svg width="26" height="20" viewBox="0 0 32 20" fill="currentColor" class="text-ink-700">
+                      <polygon points="10,2 17,10 10,18 3,10"/>
+                      <polygon points="22,2 29,10 22,18 15,10" opacity="0.6"/>
+                    </svg>
+                    <span class="text-[9px] font-bold tracking-wider mt-0.5">TECHCOM</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 opacity-75 hover:opacity-100 transition-opacity">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="text-ink-700">
+                      <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/>
+                      <path d="M3 7l9 5 9-5M12 22V12"/>
+                    </svg>
+                    <span class="text-xs font-extrabold tracking-wide">ECOMM</span>
+                  </div>
+                  <div class="flex items-center opacity-75 hover:opacity-100 transition-opacity">
+                    <span class="text-sm font-black tracking-widest text-ink-700">LOGIX</span>
+                  </div>
+                  <div class="flex flex-col items-center opacity-75 hover:opacity-100 transition-opacity">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="text-ink-700">
+                      <rect x="4" y="4" width="6" height="6" rx="1" transform="rotate(45 7 7)"/>
+                      <rect x="13" y="4" width="6" height="6" rx="1" transform="rotate(45 16 7)"/>
+                      <rect x="8.5" y="11" width="6" height="6" rx="1" transform="rotate(45 11.5 14)"/>
+                    </svg>
+                    <span class="text-[8.5px] font-bold tracking-wider mt-0.5">SAIGON HUB</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hero Right Interactive Dashboard -->
+            <div class="lg:col-span-6 relative">
+              <div class="relative mx-auto max-w-[560px]">
+                <div class="absolute -inset-5 bg-gradient-to-tr from-blue-300/25 via-indigo-200/20 to-amber-100/30 rounded-[38px] blur-2xl -z-10"></div>
+
+                <div class="bg-white/95 backdrop-blur-sm rounded-2xl border border-surface-border shadow-soft overflow-hidden">
+                  <div class="bg-gradient-to-r from-brand-600 to-brand-500 px-4 py-2.5 flex items-center gap-4">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-full bg-white/90"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-white/65"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-white/40"></span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <button type="button" data-range="9m" class="chart-range-btn px-2.5 py-0.5 rounded-md text-[10px] font-semibold bg-white/25 text-white transition-colors">Jan - Sep</button>
+                      <button type="button" data-range="12m" class="chart-range-btn px-2.5 py-0.5 rounded-md text-[10px] font-semibold text-white/75 hover:bg-white/15 transition-colors">Full Year</button>
+                    </div>
+                  </div>
+
+                  <div class="p-4 sm:p-5 bg-gradient-to-b from-surface-muted/60 to-white">
+                    <div class="grid grid-cols-12 gap-3.5 items-stretch">
+                      <div class="col-span-3 hidden sm:flex flex-col gap-2.5 bg-surface-muted rounded-xl p-3 border border-surface-border/70">
+                        <div class="flex items-center gap-2 text-brand-600">
+                          <i data-lucide="home" class="w-3.5 h-3.5"></i>
+                          <span class="h-2 w-12 rounded-full bg-brand-200"></span>
+                        </div>
+                        <div class="flex items-center gap-2 text-slate-400">
+                          <i data-lucide="bar-chart-2" class="w-3.5 h-3.5"></i>
+                          <span class="h-2 w-10 rounded-full bg-slate-200/90"></span>
+                        </div>
+                        <div class="flex items-center gap-2 text-slate-400">
+                          <i data-lucide="users" class="w-3.5 h-3.5"></i>
+                          <span class="h-2 w-14 rounded-full bg-slate-200/90"></span>
+                        </div>
+                        <div class="mt-auto space-y-1.5 pt-4">
+                          <div class="h-1.5 w-full rounded-full bg-slate-200/80"></div>
+                          <div class="h-1.5 w-4/5 rounded-full bg-slate-200/80"></div>
+                        </div>
+                      </div>
+
+                      <div class="col-span-12 sm:col-span-9 bg-white rounded-xl p-3.5 border border-surface-border/80 relative">
+                        <div class="flex items-center justify-between mb-2">
+                          <div class="space-y-1">
+                            <div class="h-2 w-16 rounded-full bg-slate-200/90"></div>
+                            <div class="h-1.5 w-24 rounded-full bg-slate-100"></div>
+                          </div>
+                          <div id="hero-growth-badge" class="px-2.5 py-1 rounded-lg bg-gradient-to-br from-brand-600 to-indigo-600 text-white text-center shadow-md shadow-brand-600/25">
+                            <div class="text-xs font-extrabold leading-tight" id="hero-growth-val">+345%</div>
+                            <div class="text-[9px] font-medium opacity-90" data-i18n="chart_growth">Tăng trưởng</div>
+                          </div>
+                        </div>
+
+                        <div class="relative">
+                          <svg id="hero-growth-svg" viewBox="0 0 320 135" class="w-full h-auto overflow-visible" role="img" aria-label="Biểu đồ tăng trưởng doanh thu">
+                            <defs>
+                              <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#1E5EFF" stop-opacity="0.20"/>
+                                <stop offset="100%" stop-color="#1E5EFF" stop-opacity="0.0"/>
+                              </linearGradient>
+                            </defs>
+                            <g stroke="#E5EAF2" stroke-width="1" stroke-dasharray="3 3">
+                              <line x1="24" y1="20" x2="310" y2="20"/>
+                              <line x1="24" y1="50" x2="310" y2="50"/>
+                              <line x1="24" y1="80" x2="310" y2="80"/>
+                              <line x1="24" y1="110" x2="310" y2="110"/>
+                            </g>
+                            <g fill="#94A3B8" font-size="8" font-weight="500">
+                              <text x="4" y="23">40</text>
+                              <text x="4" y="53">30</text>
+                              <text x="4" y="83">20</text>
+                              <text x="4" y="113">10</text>
+                            </g>
+                            <path id="chart-area-path" fill="url(#areaGrad)" d=""></path>
+                            <path id="chart-line-path" fill="none" stroke="#1E5EFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="chart-path-animate" d=""></path>
+                            <g id="chart-points-group"></g>
+                            <g id="chart-x-labels" fill="#94A3B8" font-size="8" font-weight="500" text-anchor="middle"></g>
+                          </svg>
+                          <div id="chart-tooltip" class="hidden pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md bg-brand-900 text-white text-[10px] font-semibold shadow-lg whitespace-nowrap z-20"></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3 mt-3.5">
+                      <div class="bg-white rounded-xl p-2.5 border border-surface-border/80 flex flex-col justify-between">
+                        <div class="flex items-center justify-between mb-1.5">
+                          <span class="w-4 h-4 rounded-md bg-teal-50 text-teal-600 flex items-center justify-center text-[9px] font-bold">✦</span>
+                          <span class="text-[9px] font-semibold text-teal-600">+24%</span>
+                        </div>
+                        <svg viewBox="0 0 90 36" class="w-full h-8">
+                          <polyline points="4,30 22,22 38,26 56,12 72,16 86,5" fill="none" stroke="#0D9488" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                          <circle cx="86" cy="5" r="3" fill="#0D9488"/>
+                        </svg>
+                      </div>
+                      <div class="bg-white rounded-xl p-2.5 border border-surface-border/80 flex items-end justify-between gap-1.5 h-[68px]">
+                        <div class="w-full bg-brand-100 rounded-t h-[35%] transition-all duration-300 hover:bg-brand-500"></div>
+                        <div class="w-full bg-brand-200 rounded-t h-[58%] transition-all duration-300 hover:bg-brand-500"></div>
+                        <div class="w-full bg-indigo-400/80 rounded-t h-[72%] transition-all duration-300 hover:bg-indigo-500"></div>
+                        <div class="w-full bg-brand-600 rounded-t h-[95%] transition-all duration-300 hover:bg-brand-700"></div>
+                      </div>
+                      <div class="bg-white rounded-xl p-2.5 border border-surface-border/80 flex flex-col items-center justify-center">
+                        <svg viewBox="0 0 80 42" class="w-full h-10">
+                          <polygon points="8,4 72,4 58,16 22,16" fill="#E0EBFF"/>
+                          <polygon points="22,18 58,18 50,28 30,28" fill="#6366F1" opacity="0.72"/>
+                          <polygon points="30,30 50,30 45,40 35,40" fill="#1E5EFF"/>
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Floating KPI Left (Teal Accent for Conversion) -->
+                <div class="animate-float-slow hidden sm:flex items-center gap-3 bg-white/95 backdrop-blur-md px-4 py-3 rounded-2xl border border-surface-border shadow-float absolute -left-6 top-[22%] z-20">
+                  <div class="w-9 h-9 rounded-full bg-teal-50 text-teal-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <div class="text-[11px] font-medium text-ink-500" data-i18n="kpi_conversion">Tỷ lệ chuyển đổi:</div>
+                    <div class="font-display text-lg font-extrabold text-ink-900 leading-tight">4.8%</div>
+                  </div>
+                </div>
+
+                <!-- Floating KPI Right (Indigo Accent for Reach) -->
+                <div class="animate-float-reverse hidden sm:flex items-center gap-3 bg-white/95 backdrop-blur-md px-4 py-3 rounded-2xl border border-surface-border shadow-float absolute -right-7 top-[56%] z-20">
+                  <div class="w-9 h-9 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="users" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <div class="text-[11px] font-medium text-ink-500">Reach:</div>
+                    <div class="font-display text-lg font-extrabold text-ink-900 leading-tight">1.2M+</div>
+                  </div>
+                </div>
+
+                <!-- Floating Top-Right Mini Bars -->
+                <div class="hidden sm:flex items-end gap-1.5 bg-white/95 backdrop-blur-md px-3.5 py-3 rounded-2xl border border-surface-border shadow-card absolute -right-3 -top-6 z-20 h-16">
+                  <span class="w-2.5 rounded-t bg-brand-100 h-4"></span>
+                  <span class="w-2.5 rounded-t bg-brand-200 h-7"></span>
+                  <span class="w-2.5 rounded-t bg-indigo-400/80 h-5"></span>
+                  <span class="w-2.5 rounded-t bg-brand-500 h-8"></span>
+                  <span class="w-2.5 rounded-t bg-brand-600 h-10"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- PAGE 2: TRANG DỊCH VỤ (SERVICES INNER PAGE)                -->
+    <!-- ========================================================== -->
+    <div id="page-services" class="page-view">
+      <section class="inner-hero-mesh py-14 lg:py-20 border-b border-surface-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex items-center gap-2 text-xs font-semibold text-ink-500 mb-4">
+            <a href="#/" data-route="home" class="route-link hover:text-brand-600 transition-colors" data-i18n="nav_home">Trang chủ</a>
+            <span>/</span>
+            <span class="text-brand-600" data-i18n="nav_services">Dịch vụ</span>
+          </div>
+          <div class="max-w-3xl">
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-white/90 border border-brand-200/70 text-[11px] font-bold tracking-[0.1em] text-brand-600 uppercase mb-3" data-i18n="services_eyebrow">DỊCH VỤ CỦA CHÚNG TÔI</span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-ink-900 tracking-tight mb-4" data-i18n="services_page_title">Hệ Sinh Thái Giải Pháp Tăng Trưởng Đa Kênh</h1>
+            <p class="text-ink-500 text-base sm:text-lg leading-relaxed" data-i18n="services_page_desc">Từ nghiên cứu thị trường, tối ưu SEO bền vững đến vận hành quảng cáo chuyển đổi cao — mọi chiến dịch đều đo lường minh bạch theo doanh thu thực.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Detailed Services Breakdown -->
+      <section class="py-16 lg:py-20 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div id="services-full-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-7"></div>
+        </div>
+      </section>
+
+      <!-- 4-Step Execution Process -->
+      <section class="py-16 lg:py-20 bg-surface-muted border-y border-surface-border/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <p class="text-xs font-bold tracking-[0.12em] text-brand-600 uppercase mb-2" data-i18n="process_eyebrow">QUY TRÌNH THỰC CHIẾN</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-ink-900" data-i18n="process_title">4 Bước Đồng Hành Minh Bạch</h2>
+          </div>
+          <div id="process-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </div>
+      </section>
+
+      <!-- Interactive Pricing Packages -->
+      <section class="py-16 lg:py-20 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <p class="text-xs font-bold tracking-[0.12em] text-brand-600 uppercase mb-2" data-i18n="pricing_eyebrow">BẢNG GIÁ LINH HOẠT</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-ink-900 mb-4" data-i18n="pricing_title">Chọn Gói Giải Pháp Phù Hợp Quy Mô</h2>
+            <div class="inline-flex items-center p-1 rounded-xl bg-surface-muted border border-surface-border">
+              <button type="button" id="billing-monthly" class="billing-btn px-4 py-2 rounded-lg text-xs font-bold bg-white text-ink-900 shadow-sm transition-all" data-i18n="billing_monthly">Theo tháng</button>
+              <button type="button" id="billing-quarterly" class="billing-btn px-4 py-2 rounded-lg text-xs font-bold text-ink-500 hover:text-ink-900 transition-all" data-i18n="billing_quarterly">Theo quý (-15%)</button>
+            </div>
+          </div>
+          <div id="pricing-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch"></div>
+        </div>
+      </section>
+
+      <!-- Case Studies -->
+      <section class="py-16 lg:py-20 bg-surface-muted border-t border-surface-border/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <p class="text-xs font-bold tracking-[0.12em] text-brand-600 uppercase mb-2" data-i18n="cases_eyebrow">DỰ ÁN TIÊU BIỂU</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-ink-900" data-i18n="cases_title">Kết Quả Thực Tế Từ Khách Hàng</h2>
+          </div>
+          <div id="cases-grid" class="grid grid-cols-1 md:grid-cols-3 gap-7"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- PAGE 3: CHI TIẾT DỊCH VỤ (SERVICE DETAIL INNER PAGE)       -->
+    <!-- ========================================================== -->
+    <div id="page-service-detail" class="page-view">
+      <div id="service-detail-container"></div>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- PAGE 4: TRANG TIN TỨC (NEWS & INSIGHTS INNER PAGE)         -->
+    <!-- ========================================================== -->
+    <div id="page-news" class="page-view">
+      <section class="inner-hero-mesh py-14 lg:py-18 border-b border-surface-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex items-center gap-2 text-xs font-semibold text-ink-500 mb-4">
+            <a href="#/" data-route="home" class="route-link hover:text-brand-600 transition-colors" data-i18n="nav_home">Trang chủ</a>
+            <span>/</span>
+            <span class="text-brand-600" data-i18n="nav_news">Tin tức</span>
+          </div>
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div class="max-w-2xl">
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-white/90 border border-brand-200/70 text-[11px] font-bold tracking-[0.1em] text-brand-600 uppercase mb-3" data-i18n="news_eyebrow">TIN TỨC &amp; KIẾN THỨC</span>
+              <h1 class="text-3xl sm:text-5xl font-extrabold text-ink-900 tracking-tight mb-3" data-i18n="news_page_title">Thư Viện Kiến Thức Marketing Thực Chiến</h1>
+              <p class="text-ink-500 text-base" data-i18n="news_subtitle">Cập nhật xu hướng và kiến thức marketing thực chiến hàng ngày.</p>
+            </div>
+            <div class="relative w-full lg:w-80">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="news-search-input" type="search" placeholder="Tìm bài viết SEO, Ads..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-surface-border text-sm text-ink-900 focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 shadow-sm" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-14 lg:py-18 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div id="featured-article-box" class="mb-12"></div>
+          <div id="news-page-filters" class="flex flex-wrap items-center gap-2.5 mb-8"></div>
+          <div id="news-page-grid" class="grid grid-cols-1 md:grid-cols-3 gap-7"></div>
+          <div id="news-empty-state" class="hidden text-center py-14">
+            <p class="text-ink-500 text-sm font-medium" data-i18n="news_empty">Không tìm thấy bài viết phù hợp với từ khóa của bạn.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- PAGE 5: CHI TIẾT BÀI VIẾT (ARTICLE READER INNER PAGE)      -->
+    <!-- ========================================================== -->
+    <div id="page-article-detail" class="page-view">
+      <div id="article-detail-container"></div>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- PAGE 6: TRANG LIÊN HỆ (CONTACT INNER PAGE)                 -->
+    <!-- ========================================================== -->
+    <div id="page-contact" class="page-view">
+      <section class="inner-hero-mesh py-14 lg:py-18 border-b border-surface-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex items-center gap-2 text-xs font-semibold text-ink-500 mb-4">
+            <a href="#/" data-route="home" class="route-link hover:text-brand-600 transition-colors" data-i18n="nav_home">Trang chủ</a>
+            <span>/</span>
+            <span class="text-brand-600" data-i18n="nav_contact">Liên hệ</span>
+          </div>
+          <div class="max-w-2xl">
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-white/90 border border-brand-200/70 text-[11px] font-bold tracking-[0.1em] text-brand-600 uppercase mb-3" data-i18n="contact_badge">TƯ VẤN CHIẾN LƯỢC MIỄN PHÍ</span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-ink-900 tracking-tight mb-3" data-i18n="contact_page_title">Kết Nối Với Đội Ngũ NEON MAKER</h1>
+            <p class="text-ink-500 text-base sm:text-lg" data-i18n="contact_desc">Để lại thông tin để đội ngũ chuyên gia của chúng tôi phân tích kênh hiện tại và đề xuất lộ trình tăng trưởng phù hợp nhất trong 24 giờ.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-16 lg:py-20 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div class="lg:col-span-5 space-y-5">
+              <div class="bg-surface-muted rounded-2xl p-6 border border-surface-border space-y-5">
+                <h2 class="text-lg font-bold text-ink-900" data-i18n="office_info_title">Thông tin văn phòng</h2>
+                <div class="flex items-start gap-3.5">
+                  <div class="w-10 h-10 rounded-xl btn-primary text-white flex items-center justify-center shrink-0">
+                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <div class="text-xs font-semibold text-ink-500 uppercase">Địa chỉ</div>
+                    <div class="text-sm font-semibold text-ink-900 mt-0.5">Tầng 12, Tòa nhà Saigon Hub, Bình Thạnh, TP. Hồ Chí Minh</div>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3.5">
+                  <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="phone" class="w-5 h-5"></i>
+                  </div>
+                  <div class="flex-1 flex items-center justify-between">
+                    <div>
+                      <div class="text-xs font-semibold text-ink-500 uppercase">Hotline 24/7</div>
+                      <div class="text-sm font-bold text-ink-900 mt-0.5">028 9999 8868</div>
+                    </div>
+                    <button type="button" data-copy="02899998868" class="copy-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-surface-border text-ink-700 hover:text-brand-600 transition-colors">Copy</button>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3.5">
+                  <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="mail" class="w-5 h-5"></i>
+                  </div>
+                  <div class="flex-1 flex items-center justify-between">
+                    <div>
+                      <div class="text-xs font-semibold text-ink-500 uppercase">Email</div>
+                      <div class="text-sm font-bold text-ink-900 mt-0.5">hello@neonmaker.vn</div>
+                    </div>
+                    <button type="button" data-copy="hello@neonmaker.vn" class="copy-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-surface-border text-ink-700 hover:text-brand-600 transition-colors">Copy</button>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3.5">
+                  <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="clock" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <div class="text-xs font-semibold text-ink-500 uppercase">Giờ làm việc</div>
+                    <div class="text-sm font-semibold text-ink-900 mt-0.5">Thứ 2 – Thứ 6: 08:30 – 18:00</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-2xl p-6 border border-surface-border shadow-card">
+                <h3 class="text-base font-bold text-ink-900 mb-4" data-i18n="faq_title">Câu hỏi thường gặp</h3>
+                <div id="faq-list" class="divide-y divide-surface-border/70"></div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7">
+              <form id="inline-contact-form" class="bg-white rounded-2xl p-6 sm:p-8 border border-surface-border shadow-soft space-y-5">
+                <div>
+                  <h2 class="text-xl font-extrabold text-ink-900" data-i18n="contact_form_heading">Gửi Brief Dự Án &amp; Nhận Audit Miễn Phí</h2>
+                  <p class="text-sm text-ink-500 mt-1" data-i18n="contact_form_sub">Cam kết bảo mật thông tin 100% và phản hồi trong vòng 24 giờ làm việc.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="contact-name" class="block text-xs font-semibold text-ink-700 mb-1.5" data-i18n="form_name">Họ và tên *</label>
+                    <input id="contact-name" name="name" type="text" required placeholder="Nguyễn Minh Anh" class="w-full px-3.5 py-2.5 rounded-xl border border-surface-border text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 transition-all" />
+                  </div>
+                  <div>
+                    <label for="contact-phone" class="block text-xs font-semibold text-ink-700 mb-1.5" data-i18n="form_phone">Số điện thoại / Email *</label>
+                    <input id="contact-phone" name="phone" type="text" required placeholder="090x xxx xxx" class="w-full px-3.5 py-2.5 rounded-xl border border-surface-border text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 transition-all" />
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="contact-service" class="block text-xs font-semibold text-ink-700 mb-1.5" data-i18n="form_service">Dịch vụ quan tâm</label>
+                    <select id="contact-service" name="service" class="w-full px-3.5 py-2.5 rounded-xl border border-surface-border text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 transition-all">
+                      <option value="Marketing Tổng Thể">Marketing Tổng Thể</option>
+                      <option value="Dịch Vụ SEO">Dịch Vụ SEO</option>
+                      <option value="Social Media">Social Media</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="contact-budget" class="block text-xs font-semibold text-ink-700 mb-1.5" data-i18n="form_budget">Ngân sách dự kiến / tháng</label>
+                    <select id="contact-budget" name="budget" class="w-full px-3.5 py-2.5 rounded-xl border border-surface-border text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 transition-all">
+                      <option value="15 - 30 triệu">15 - 30 triệu VNĐ</option>
+                      <option value="30 - 80 triệu">30 - 80 triệu VNĐ</option>
+                      <option value="Trên 80 triệu">Trên 80 triệu VNĐ</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label for="contact-website" class="block text-xs font-semibold text-ink-700 mb-1.5" data-i18n="form_website">Website / Fanpage hiện tại (nếu có)</label>
+                  <input id="contact-website" name="website" type="text" placeholder="https://doanhnghiep.vn" class="w-full px-3.5 py-2.5 rounded-xl border border-surface-border text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 transition-all" />
+                </div>
+                <div>
+                  <label for="contact-note" class="block text-xs font-semibold text-ink-700 mb-1.5" data-i18n="form_note">Mục tiêu của doanh nghiệp</label>
+                  <textarea id="contact-note" name="note" rows="4" placeholder="Ví dụ: Tăng 200% traffic tự nhiên trong 6 tháng, tối ưu CPA quảng cáo Facebook..." class="w-full px-3.5 py-2.5 rounded-xl border border-surface-border text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 transition-all resize-none"></textarea>
+                </div>
+                <button type="submit" class="btn-primary w-full py-3.5 rounded-xl text-white text-sm font-semibold flex items-center justify-center gap-2">
+                  <span data-i18n="form_submit">Gửi yêu cầu tư vấn</span>
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- UNIFIED MIDNIGHT FOOTER -->
+  <footer class="midnight-surface text-slate-400 py-12 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-white/10">
+        <a href="#/" data-route="home" class="route-link flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg btn-primary flex items-center justify-center">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4.5 18.5V6.5L10.5 13.5V6.5M14 18.5L17.5 6.5L21 18.5M15.2 14.5H19.8" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="font-display text-lg font-extrabold tracking-tight text-white">NEON MAKER</span>
+        </a>
+        <div class="flex flex-wrap gap-6 text-sm">
+          <a href="#/" data-route="home" class="route-link hover:text-white transition-colors" data-i18n="nav_home">Trang chủ</a>
+          <a href="#/services" data-route="services" class="route-link hover:text-white transition-colors" data-i18n="nav_services">Dịch vụ</a>
+          <a href="#/news" data-route="news" class="route-link hover:text-white transition-colors" data-i18n="nav_news">Tin tức</a>
+          <a href="#/contact" data-route="contact" class="route-link hover:text-white transition-colors" data-i18n="nav_contact">Liên hệ</a>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400/80">
+        <p>&copy; 2026 NEON MAKER Digital Marketing Agency. All rights reserved.</p>
+        <p data-i18n="footer_loc">TP. Hồ Chí Minh, Việt Nam</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CONSULTATION MODAL -->
+  <div id="consult-modal" class="modal-overlay fixed inset-0 z-50 bg-brand-900/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="consult-modal-title">
+    <div class="modal-panel bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-surface-border relative">
+      <button type="button" data-close-modal="consult-modal" class="absolute right-4 top-4 p-1.5 rounded-lg text-slate-400 hover:text-ink-900 hover:bg-surface-muted transition-colors" aria-label="Đóng">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div class="w-11 h-11 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-4">
+        <i data-lucide="sparkles" class="w-5 h-5"></i>
+      </div>
+      <h3 id="consult-modal-title" class="text-xl font-bold text-ink-900 mb-1" data-i18n="modal_consult_title">Nhận tư vấn chiến lược 1-1</h3>
+      <p class="text-sm text-ink-500 mb-5" data-i18n="modal_consult_desc">Chuyên gia NEON MAKER sẽ liên hệ và gửi đề xuất miễn phí trong 24h.</p>
+      <form id="modal-consult-form" class="space-y-3.5">
+        <div>
+          <label for="m-name" class="block text-xs font-semibold text-ink-700 mb-1" data-i18n="form_name">Họ và tên *</label>
+          <input id="m-name" type="text" required placeholder="Trần Gia Huy" class="w-full px-3.5 py-2.5 rounded-xl border border-surface-border text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600" />
+        </div>
+        <div>
+          <label for="m-contact" class="block text-xs font-semibold text-ink-700 mb-1" data-i18n="form_phone">Số điện thoại / Email *</label>
+          <input id="m-contact" type="text" required placeholder="090x xxx xxx" class="w-full px-3.5 py-2.5 rounded-xl border border-surface-border text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600" />
+        </div>
+        <div>
+          <label for="m-service" class="block text-xs font-semibold text-ink-700 mb-1" data-i18n="form_service">Dịch vụ quan tâm</label>
+          <select id="m-service" class="w-full px-3.5 py-2.5 rounded-xl border border-surface-border text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600">
+            <option value="Marketing Tổng Thể">Marketing Tổng Thể</option>
+            <option value="Dịch Vụ SEO">Dịch Vụ SEO</option>
+            <option value="Social Media">Social Media</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary w-full py-3 rounded-xl text-white text-sm font-semibold" data-i18n="form_submit">
+          Gửi yêu cầu tư vấn
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FLOATING CHAT BUBBLE (ZALO, MESSENGER, GMAIL) -->
+  <div id="floating-chat-widget" class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+    <!-- Chat Popover Panel -->
+    <div id="chat-popover" class="chat-popover w-[310px] sm:w-[330px] bg-white rounded-2xl border border-surface-border shadow-2xl overflow-hidden" role="dialog" aria-label="Kênh liên hệ nhanh">
+      <!-- Header -->
+      <div class="midnight-surface px-5 py-4 text-white flex items-center justify-between">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <h3 class="font-display text-sm font-bold" data-i18n="chat_title">Hỗ trợ trực tuyến</h3>
+          </div>
+          <p class="text-[11px] text-slate-300 mt-0.5" data-i18n="chat_subtitle">Chọn kênh tiện nhất — phản hồi trong 5 phút</p>
+        </div>
+
+      </div>
+
+      <!-- Channels List View -->
+      <div id="chat-channels-view" class="p-3.5 space-y-2.5 bg-surface">
+        <!-- Zalo -->
+        <a id="chat-link-zalo" href="https://zalo.me/0900000000" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-3 p-3 rounded-xl bg-white border border-surface-border hover:border-[#0068FF]/40 hover:shadow-md transition-all">
+          <div class="w-10 h-10 rounded-xl bg-[#0068FF] text-white flex items-center justify-center shrink-0 shadow-sm shadow-[#0068FF]/30">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3C6.8 3 2.5 6.8 2.5 11.4C2.5 14.1 3.9 16.5 6.1 18L5.3 21.2L8.9 19.5C9.9 19.8 10.9 19.9 12 19.9C17.2 19.9 21.5 16.1 21.5 11.4C21.5 6.8 17.2 3 12 3Z" fill="white" fill-opacity="0.18"/>
+              <text x="12" y="14.5" text-anchor="middle" font-size="7.8" font-weight="800" fill="white" font-family="Inter, sans-serif">Zalo</text>
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="text-sm font-bold text-ink-900 group-hover:text-[#0068FF] transition-colors">Chat qua Zalo</div>
+            <div id="chat-zalo-label" class="text-xs text-ink-500 truncate">Zalo • Nhấn để nhắn ngay</div>
+          </div>
+          <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-[#0068FF] shrink-0 transition-colors"></i>
+        </a>
+
+        <!-- Messenger -->
+        <a id="chat-link-mess" href="https://m.me/neonmaker.vn" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-3 p-3 rounded-xl bg-white border border-surface-border hover:border-indigo-400/50 hover:shadow-md transition-all">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-sm text-white" style="background: linear-gradient(135deg, #0099FF 0%, #A033FF 65%, #FF5280 100%);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.14 2 11.25C2 14.17 3.45 16.77 5.73 18.47V22L9.14 20.12C10.05 20.37 11.01 20.5 12 20.5C17.52 20.5 22 16.36 22 11.25C22 6.14 17.52 2 12 2ZM13.06 14.44L10.52 11.73L5.56 14.44L11.01 8.65L13.59 11.36L18.51 8.65L13.06 14.44Z"/>
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="text-sm font-bold text-ink-900 group-hover:text-indigo-600 transition-colors">Messenger</div>
+            <div id="chat-mess-label" class="text-xs text-ink-500 truncate">Facebook • Phản hồi tức thì</div>
+          </div>
+          <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-indigo-600 shrink-0 transition-colors"></i>
+        </a>
+
+        <!-- Gmail -->
+        <div class="group flex items-center gap-3 p-3 rounded-xl bg-white border border-surface-border hover:border-rose-300 hover:shadow-md transition-all">
+          <a id="chat-link-gmail" href="mailto:hello@neonmaker.vn?subject=T%C6%B0%20v%E1%BA%A5n%20d%E1%BB%8Bch%20v%E1%BB%A5%20NEON%20MAKER" class="flex items-center gap-3 flex-1 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-rose-50 border border-rose-100 flex items-center justify-center shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 6.5L12 12.5L20 6.5" stroke="#EA4335" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="3" y="5" width="18" height="14" rx="3" stroke="#EA4335" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="text-sm font-bold text-ink-900 group-hover:text-rose-600 transition-colors">Gửi Gmail</div>
+              <div id="chat-gmail-label" class="text-xs text-ink-500 truncate">hello@neonmaker.vn</div>
+            </div>
+          </a>
+          <button id="chat-copy-gmail" type="button" class="px-2 py-1 rounded-lg bg-surface-muted hover:bg-rose-50 text-[11px] font-semibold text-ink-700 hover:text-rose-600 transition-colors shrink-0">Copy</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Main Floating Trigger Button -->
+    <button id="chat-bubble-trigger" type="button" class="group relative flex items-center gap-2.5 pl-4 pr-3.5 py-3 rounded-full btn-primary text-white shadow-float focus:outline-none" aria-label="Mở bong bóng chat Zalo, Messenger, Gmail" aria-expanded="false">
+      <span class="relative flex h-2.5 w-2.5">
+        <span class="chat-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+      </span>
+      <span id="chat-trigger-label" class="text-xs font-bold tracking-wide hidden sm:inline" data-i18n="chat_fab">Chat ngay</span>
+      <span id="chat-icon-open" class="flex items-center justify-center"><i data-lucide="message-circle" class="w-5 h-5"></i></span>
+      <span id="chat-icon-close" class="hidden items-center justify-center"><i data-lucide="x" class="w-5 h-5"></i></span>
+    </button>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-container" class="fixed bottom-5 left-5 z-[70] translate-y-20 opacity-0 pointer-events-none">
+    <div class="flex items-center gap-3 bg-brand-900 text-white px-4 py-3 rounded-xl shadow-xl border border-white/10 text-sm font-medium">
+      <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 flex items-center justify-center shrink-0">
+        <i data-lucide="check" class="w-3.5 h-3.5"></i>
+      </span>
+      <span id="toast-message">Đã gửi yêu cầu tư vấn thành công!</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const I18N = {
+        vi: {
+          nav_home: 'Trang chủ',
+          nav_services: 'Dịch vụ',
+          nav_news: 'Tin tức',
+          nav_contact: 'Liên hệ',
+          nav_cta: 'Nhận tư vấn',
+          hero_badge: 'DIGITAL MARKETING AGENCY',
+          hero_title: 'Giải Pháp Digital Marketing Toàn Diện',
+          hero_subtitle: 'Đồng hành cùng doanh nghiệp bứt phá doanh thu với chiến lược đa kênh, tối ưu chuyển đổi và công nghệ dữ liệu.',
+          hero_btn_primary: 'Khám phá dịch vụ',
+          hero_btn_secondary: 'Liên hệ ngay',
+          hero_partners_label: 'ĐỐI TÁC CHIẾN LƯỢC CỦA 200+ DOANH NGHIỆP',
+          kpi_conversion: 'Tỷ lệ chuyển đổi:',
+          chart_growth: 'Tăng trưởng',
+          services_eyebrow: 'DỊCH VỤ CỦA CHÚNG TÔI',
+          services_page_title: 'Hệ Sinh Thái Giải Pháp Tăng Trưởng Đa Kênh',
+          services_page_desc: 'Từ nghiên cứu thị trường, tối ưu SEO bền vững đến vận hành quảng cáo chuyển đổi cao — mọi chiến dịch đều đo lường minh bạch theo doanh thu thực.',
+          process_eyebrow: 'QUY TRÌNH THỰC CHIẾN',
+          process_title: '4 Bước Đồng Hành Minh Bạch',
+          pricing_eyebrow: 'BẢNG GIÁ LINH HOẠT',
+          pricing_title: 'Chọn Gói Giải Pháp Phù Hợp Quy Mô',
+          billing_monthly: 'Theo tháng',
+          billing_quarterly: 'Theo quý (-15%)',
+          cases_eyebrow: 'DỰ ÁN TIÊU BIỂU',
+          cases_title: 'Kết Quả Thực Tế Từ Khách Hàng',
+          learn_more: 'Tìm hiểu thêm',
+          news_eyebrow: 'TIN TỨC & KIẾN THỨC',
+          news_subtitle: 'Cập nhật xu hướng và kiến thức marketing thực chiến hàng ngày.',
+          news_page_title: 'Thư Viện Kiến Thức Marketing Thực Chiến',
+          news_empty: 'Không tìm thấy bài viết phù hợp với từ khóa của bạn.',
+          filter_all: 'Tất cả',
+          contact_badge: 'TƯ VẤN CHIẾN LƯỢC MIỄN PHÍ',
+          contact_page_title: 'Kết Nối Với Đội Ngũ NEON MAKER',
+          contact_desc: 'Để lại thông tin để đội ngũ chuyên gia của chúng tôi phân tích kênh hiện tại và đề xuất lộ trình tăng trưởng phù hợp nhất trong 24 giờ.',
+          office_info_title: 'Thông tin văn phòng',
+          faq_title: 'Câu hỏi thường gặp',
+          contact_form_heading: 'Gửi Brief Dự Án & Nhận Audit Miễn Phí',
+          contact_form_sub: 'Cam kết bảo mật thông tin 100% và phản hồi trong vòng 24 giờ làm việc.',
+          form_name: 'Họ và tên *',
+          form_phone: 'Số điện thoại / Email *',
+          form_service: 'Dịch vụ quan tâm',
+          form_budget: 'Ngân sách dự kiến / tháng',
+          form_website: 'Website / Fanpage hiện tại (nếu có)',
+          form_note: 'Mục tiêu của doanh nghiệp',
+          form_submit: 'Gửi yêu cầu tư vấn',
+          footer_loc: 'TP. Hồ Chí Minh, Việt Nam',
+          modal_consult_title: 'Nhận tư vấn chiến lược 1-1',
+          modal_consult_desc: 'Chuyên gia NEON MAKER sẽ liên hệ và gửi đề xuất miễn phí trong 24h.',
+          toast_success: 'Đã nhận yêu cầu! Đội ngũ NEON MAKER sẽ liên hệ trong 24h.',
+          toast_copied: 'Đã sao chép vào bộ nhớ tạm!',
+          cta_register_service: 'Đăng ký tư vấn gói này',
+          deliverables_label: 'Hạng mục triển khai chính',
+          read_time_suffix: 'phút đọc',
+          back_to_services: 'Quay lại trang Dịch vụ',
+          back_to_news: 'Quay lại trang Tin tức',
+          related_articles: 'Bài viết liên quan',
+          featured_label: 'BÀI VIẾT NỔI BẬT',
+          read_article: 'Đọc chi tiết',
+          chat_title: 'Hỗ trợ trực tuyến',
+          chat_subtitle: 'Chọn kênh tiện nhất — phản hồi trong 5 phút',
+          chat_fab: 'Chat ngay',
+          chat_edit_heading: 'Cập nhật Zalo, Messenger & Gmail của bạn',
+          chat_save: 'Lưu liên kết',
+          chat_cancel: 'Hủy',
+          chat_saved_toast: 'Đã lưu thông tin Zalo, Messenger & Gmail của bạn!',
+          nav_admin_editor: 'Đăng bài SEO',
+          nav_admin_manage: 'Quản lý',
+          editor_page_title: 'Trình Soạn Thảo & Đăng Bài Chuẩn SEO',
+          editor_page_subtitle: 'Tải ảnh, tối ưu thẻ Alt, kiểm tra điểm On-Page theo thời gian thực và xem trước hiển thị Google Search.',
+          manage_page_title: 'Quản Lý Hệ Thống Bài Viết',
+          manage_page_subtitle: 'Theo dõi điểm SEO, lọc bài viết, chuyển trạng thái xuất bản / nháp hoặc chỉnh sửa nội dung.',
+          goto_manage: 'Sang trang Quản lý',
+          admin_title: 'Quản Trị Nội Dung & Tối Ưu SEO',
+          admin_subtitle: 'Đăng bài viết mới, tải ảnh chuẩn SEO, kiểm tra điểm On-Page theo thời gian thực và xuất bản thẳng lên mục Tin tức.',
+          admin_view_blog: 'Xem trang Tin tức',
+          admin_new_post: 'Tạo bài mới',
+          admin_kpi_total: 'Tổng bài viết',
+          admin_kpi_pub: 'Đã xuất bản',
+          admin_kpi_seo: 'Đạt chuẩn SEO (≥80)',
+          admin_kpi_draft: 'Bản nháp',
+        },
+        en: {
+          nav_home: 'Home',
+          nav_services: 'Services',
+          nav_news: 'Insights',
+          nav_contact: 'Contact',
+          nav_cta: 'Get Consultation',
+          hero_badge: 'DIGITAL MARKETING AGENCY',
+          hero_title: 'Comprehensive Digital Marketing Solutions',
+          hero_subtitle: 'Partnering with ambitious brands to accelerate revenue through omnichannel strategy, conversion optimization, and data intelligence.',
+          hero_btn_primary: 'Explore Services',
+          hero_btn_secondary: 'Contact Now',
+          hero_partners_label: 'STRATEGIC PARTNER OF 200+ ENTERPRISES',
+          kpi_conversion: 'Conversion Rate:',
+          chart_growth: 'Growth',
+          services_eyebrow: 'OUR SERVICES',
+          services_page_title: 'Omnichannel Growth Ecosystem',
+          services_page_desc: 'From deep market research and compounding SEO to high-converting paid media—every campaign is measured against real revenue.',
+          process_eyebrow: 'EXECUTION FRAMEWORK',
+          process_title: '4-Step Transparent Workflow',
+          pricing_eyebrow: 'FLEXIBLE PRICING',
+          pricing_title: 'Choose the Right Growth Plan',
+          billing_monthly: 'Monthly',
+          billing_quarterly: 'Quarterly (-15%)',
+          cases_eyebrow: 'CASE STUDIES',
+          cases_title: 'Proven Client Outcomes',
+          learn_more: 'Learn more',
+          news_eyebrow: 'NEWS & INSIGHTS',
+          news_subtitle: 'Daily actionable trends, frameworks, and performance marketing playbooks.',
+          news_page_title: 'Performance Marketing Knowledge Hub',
+          news_empty: 'No articles matched your search query.',
+          filter_all: 'All',
+          contact_badge: 'FREE STRATEGY AUDIT',
+          contact_page_title: 'Connect With NEON MAKER',
+          contact_desc: 'Share your goals and our strategists will audit your current channels and deliver a tailored growth roadmap within 24 hours.',
+          office_info_title: 'Office Information',
+          faq_title: 'Frequently Asked Questions',
+          contact_form_heading: 'Send Your Brief & Get a Free Audit',
+          contact_form_sub: '100% confidential. Our senior team responds within 24 business hours.',
+          form_name: 'Full Name *',
+          form_phone: 'Phone / Email *',
+          form_service: 'Service of Interest',
+          form_budget: 'Estimated Monthly Budget',
+          form_website: 'Current Website / Social Page',
+          form_note: 'Your Growth Objectives',
+          form_submit: 'Request Consultation',
+          footer_loc: 'Ho Chi Minh City, Vietnam',
+          modal_consult_title: 'Book a 1-on-1 Strategy Call',
+          modal_consult_desc: 'Our specialists will reach out with a tailored proposal within 24 hours.',
+          toast_success: 'Request received! NEON MAKER will contact you within 24h.',
+          toast_copied: 'Copied to clipboard!',
+          cta_register_service: 'Request this service',
+          deliverables_label: 'Key Deliverables',
+          read_time_suffix: 'min read',
+          back_to_services: 'Back to Services',
+          back_to_news: 'Back to Insights',
+          related_articles: 'Related Articles',
+          featured_label: 'FEATURED INSIGHT',
+          read_article: 'Read full article',
+          chat_title: 'Live Support',
+          chat_subtitle: 'Pick your channel — replies in 5 mins',
+          chat_fab: 'Chat now',
+          chat_edit_heading: 'Update your Zalo, Messenger & Gmail',
+          chat_save: 'Save links',
+          chat_cancel: 'Cancel',
+          chat_saved_toast: 'Saved your Zalo, Messenger & Gmail links!',
+          nav_admin_editor: 'SEO Editor',
+          nav_admin_manage: 'Manage',
+          editor_page_title: 'SEO Publishing & Writing Studio',
+          editor_page_subtitle: 'Upload images, optimize Alt text, check real-time On-Page SEO scores, and preview Google Search SERP.',
+          manage_page_title: 'Content & Articles Manager',
+          manage_page_subtitle: 'Track SEO scores, filter articles, toggle published/draft status, or jump into editing.',
+          goto_manage: 'Go to Manager',
+          admin_title: 'CMS & SEO Publishing Studio',
+          admin_subtitle: 'Publish articles, upload SEO-optimized images, inspect live On-Page scores, and push straight to Insights.',
+          admin_view_blog: 'View Insights',
+          admin_new_post: 'New Article',
+          admin_kpi_total: 'Total Articles',
+          admin_kpi_pub: 'Published',
+          admin_kpi_seo: 'SEO Ready (≥80)',
+          admin_kpi_draft: 'Drafts',
+        }
+      };
+
+      // Each service has its own cohesive, organic accent tone
+      const SERVICES = [
+        {
+          id: 'full-marketing',
+          icon: 'trending-up',
+          iconBg: 'bg-brand-50 text-brand-600 border border-brand-200/70',
+          badgeStyle: 'bg-brand-50 text-brand-600',
+          vi: {
+            title: 'Marketing Tổng Thể',
+            desc: 'Xây dựng chiến lược đa kênh, định vị thương hiệu và tối ưu ngân sách.',
+            kpi: 'ROAS trung bình 4.2x',
+            timeline: 'Triển khai từ 3 - 12 tháng',
+            details: 'Giải pháp phòng Marketing thuê ngoài toàn diện giúp doanh nghiệp đồng bộ thông điệp trên Google, Meta, TikTok và CRM, theo dõi hiệu quả theo thời gian thực qua Dashboard tự động.',
+            bullets: [
+              'Nghiên cứu thị trường, chân dung khách hàng & định vị thương hiệu sắc nét',
+              'Lập kế hoạch truyền thông đa kênh theo phễu chuyển đổi (Full-Funnel)',
+              'Sản xuất Creative (ảnh, video ngắn, landing page) & thử nghiệm A/B liên tục',
+              'Thiết lập hệ thống đo lường GA4, Looker Studio & tối ưu ngân sách hàng tuần'
+            ]
+          },
+          en: {
+            title: 'Full-Funnel Marketing',
+            desc: 'Omnichannel growth strategy, brand positioning, and media budget optimization.',
+            kpi: 'Average 4.2x ROAS',
+            timeline: '3 - 12 month engagements',
+            details: 'An end-to-end outsourced growth team aligning your messaging across Google, Meta, TikTok, and CRM with transparent real-time Looker Studio attribution.',
+            bullets: [
+              'Market research, ICP mapping & sharp brand positioning',
+              'Full-funnel omnichannel media planning & creative testing',
+              'High-converting landing pages, short videos & weekly A/B iterations',
+              'GA4 + Looker Studio dashboards & weekly budget optimization'
+            ]
+          }
+        },
+        {
+          id: 'seo',
+          icon: 'search-check',
+          iconBg: 'bg-teal-50 text-teal-600 border border-teal-200/70',
+          badgeStyle: 'bg-teal-50 text-teal-700',
+          vi: {
+            title: 'Dịch Vụ SEO',
+            desc: 'Đưa website lên top Google, tiếp cận nguồn khách hàng tự nhiên, bền vững.',
+            kpi: '+280% Organic Traffic sau 6 tháng',
+            timeline: 'Cam kết KPI theo quý',
+            details: 'Chiến lược SEO tổng thể kết hợp Technical SEO, Semantic Content và Entity Authority giúp website tăng trưởng lưu lượng tự nhiên và chuyển đổi bền vững bất chấp cập nhật thuật toán.',
+            bullets: [
+              'Audit kỹ thuật toàn diện (Core Web Vitals, Schema JSON-LD, cấu trúc Silo)',
+              'Nghiên cứu bộ từ khóa chuyển đổi cao & triển khai nội dung chuẩn E-E-A-T',
+              'Tối ưu Google Business Profile (Local SEO) & AI Search Visibility',
+              'Xây dựng Entity, Digital PR và báo cáo thứ hạng minh bạch hàng tháng'
+            ]
+          },
+          en: {
+            title: 'SEO Growth Services',
+            desc: 'Rank on top of Google and capture sustainable, high-intent organic demand.',
+            kpi: '+280% Organic Traffic in 6 months',
+            timeline: 'Quarterly KPI milestones',
+            details: 'Holistic Technical SEO, Semantic Content architecture, and Entity Authority designed to drive compounding organic pipeline resilient to algorithm updates.',
+            bullets: [
+              'Full Technical Audit (Core Web Vitals, Schema JSON-LD, Silo architecture)',
+              'High-intent keyword clustering & E-E-A-T editorial production',
+              'Local SEO & AI Search Visibility optimization',
+              'Authority link building, Digital PR & monthly ranking transparency'
+            ]
+          }
+        },
+        {
+          id: 'social-media',
+          icon: 'megaphone',
+          iconBg: 'bg-indigo-50 text-indigo-600 border border-indigo-200/70',
+          badgeStyle: 'bg-indigo-50 text-indigo-600',
+          vi: {
+            title: 'Social Media',
+            desc: 'Quản trị nội dung sáng tạo trên Facebook, TikTok, YouTube, tăng tương tác.',
+            kpi: '1.2M+ Reach tự nhiên mỗi tháng',
+            timeline: 'Vận hành trọn gói hàng tháng',
+            details: 'Sản xuất nội dung ngắn bắt xu hướng (Reels, TikTok, Shorts), quản trị cộng đồng và tối ưu quảng cáo chuyển đổi trên đa nền tảng xã hội giúp thương hiệu phủ sóng mạnh mẽ.',
+            bullets: [
+              'Xây dựng lịch nội dung sáng tạo & kịch bản video ngắn giữ chân người xem 3s đầu',
+              'Thiết kế bộ nhận diện hình ảnh đồng bộ trên Facebook, TikTok, YouTube',
+              'Chạy quảng cáo Social tối ưu CPA kết hợp Conversion API (CAPI)',
+              'Báo cáo tăng trưởng tương tác, tỷ lệ giữ chân và chuyển đổi inbox hàng tuần'
+            ]
+          },
+          en: {
+            title: 'Social Media',
+            desc: 'Creative content management across Facebook, TikTok, and YouTube to boost engagement.',
+            kpi: '1.2M+ Monthly Organic Reach',
+            timeline: 'Monthly retainer',
+            details: 'High-retention short-form video production (Reels, TikTok, Shorts), community building, and conversion-focused paid social campaigns.',
+            bullets: [
+              'Editorial calendar & viral short-form video scripting',
+              'Cohesive visual identity across Facebook, TikTok & YouTube',
+              'Performance paid social optimization with server-side CAPI',
+              'Weekly engagement, retention, and lead conversion reporting'
+            ]
+          }
+        }
+      ];
+
+      const PROCESS_STEPS = [
+        { step: '01', accent: 'text-brand-600 bg-brand-50', vi: { title: 'Audit & Khám Kênh', desc: 'Phân tích dữ liệu GA4, đối thủ, từ khóa và điểm nghẽn chuyển đổi hiện tại.' }, en: { title: 'Deep Audit', desc: 'Analyze GA4 data, competitors, keywords, and conversion bottlenecks.' } },
+        { step: '02', accent: 'text-teal-600 bg-teal-50', vi: { title: 'Hoạch Định Chiến Lược', desc: 'Đề xuất lộ trình 90 ngày, phân bổ ngân sách và cam kết bộ KPI minh bạch.' }, en: { title: 'Growth Roadmap', desc: 'Deliver a 90-day plan, budget allocation, and transparent KPI targets.' } },
+        { step: '03', accent: 'text-indigo-600 bg-indigo-50', vi: { title: 'Triển Khai Đa Kênh', desc: 'Sản xuất nội dung, tối ưu kỹ thuật SEO và vận hành chiến dịch quảng cáo.' }, en: { title: 'Omnichannel Launch', desc: 'Produce creative assets, technical SEO upgrades, and live campaigns.' } },
+        { step: '04', accent: 'text-amber-600 bg-amber-50', vi: { title: 'Đo Lường & Mở Rộng', desc: 'Báo cáo Looker Studio thời gian thực, tối ưu A/B và nhân rộng kênh thắng.' }, en: { title: 'Scale & Optimize', desc: 'Real-time Looker Studio reporting, A/B testing, and profitable scaling.' } }
+      ];
+
+      const PRICING = [
+        {
+          id: 'starter',
+          popular: false,
+          monthly: '18.000.000đ',
+          quarterly: '15.300.000đ',
+          monthlyEn: '$750',
+          quarterlyEn: '$640',
+          vi: {
+            name: 'Starter Growth',
+            desc: 'Phù hợp doanh nghiệp SME muốn xây nền tảng SEO & Social bài bản.',
+            features: ['Quản trị 2 kênh (Facebook + TikTok)', '15 bài viết + 6 video ngắn / tháng', 'Audit & tối ưu Technical SEO cơ bản', 'Báo cáo hiệu quả định kỳ hàng tháng']
+          },
+          en: {
+            name: 'Starter Growth',
+            desc: 'Ideal for SMEs building a solid SEO & Social foundation.',
+            features: ['2 Social channels managed', '15 posts + 6 short videos / month', 'Core Technical SEO optimization', 'Monthly performance reporting']
+          }
+        },
+        {
+          id: 'growth',
+          popular: true,
+          monthly: '35.000.000đ',
+          quarterly: '29.750.000đ',
+          monthlyEn: '$1,450',
+          quarterlyEn: '$1,230',
+          vi: {
+            name: 'Full-Funnel Pro',
+            desc: 'Gói phổ biến nhất cho doanh nghiệp muốn bứt phá doanh thu đa kênh.',
+            features: ['Chiến lược SEO tổng thể + 20 bài chuẩn E-E-A-T', 'Vận hành Ads đa kênh (Google, Meta, TikTok)', '12 video ngắn + thiết kế Landing Page chuyển đổi', 'Dashboard Looker Studio thời gian thực & họp tuần']
+          },
+          en: {
+            name: 'Full-Funnel Pro',
+            desc: 'Most popular for brands scaling omnichannel pipeline & revenue.',
+            features: ['Holistic SEO + 20 E-E-A-T articles/mo', 'Omnichannel Ads (Google, Meta, TikTok)', '12 short videos + CRO Landing Pages', 'Real-time Looker Studio & weekly syncs']
+          }
+        },
+        {
+          id: 'enterprise',
+          popular: false,
+          monthly: '68.000.000đ',
+          quarterly: '57.800.000đ',
+          monthlyEn: '$2,800',
+          quarterlyEn: '$2,380',
+          vi: {
+            name: 'Enterprise Partner',
+            desc: 'Phòng Marketing in-house chuyên biệt dành cho tập đoàn & chuỗi lớn.',
+            features: ['Đội ngũ chuyên trách 5 nhân sự cấp cao', 'Phủ sóng SEO, PR báo chí, Social & CRM Automation', 'Tích hợp dữ liệu Server-side CAPI & GA4 nâng cao', 'Cam kết SLA phản hồi 2 giờ & cố vấn chiến lược 1-1']
+          },
+          en: {
+            name: 'Enterprise Partner',
+            desc: 'Dedicated growth squad for multi-location & enterprise brands.',
+            features: ['Dedicated 5-person senior squad', 'Full SEO, Digital PR, Social & CRM Automation', 'Server-side CAPI & custom attribution', '2-hour SLA & executive 1-on-1 advisory']
+          }
+        }
+      ];
+
+      const CASE_STUDIES = [
+        {
+          metric: '+345%',
+          metricColor: 'text-brand-600',
+          tagStyle: 'bg-brand-50 text-brand-600',
+          vi: { brand: 'ECOMM Retail', tag: 'Marketing Tổng Thể', title: 'Tăng 345% doanh thu online sau 6 tháng tái cấu trúc phễu Ads + SEO', result: 'ROAS đạt 4.8x • Giảm 38% chi phí CPA' },
+          en: { brand: 'ECOMM Retail', tag: 'Full-Funnel', title: '345% online revenue lift in 6 months via Ads + SEO rebuild', result: '4.8x ROAS • 38% lower CPA' }
+        },
+        {
+          metric: '1.8M+',
+          metricColor: 'text-teal-600',
+          tagStyle: 'bg-teal-50 text-teal-700',
+          vi: { brand: 'Saigon Hub Tech', tag: 'Dịch Vụ SEO', title: 'Đạt 1.8 triệu lượt truy cập tự nhiên với hơn 1.200 từ khóa Top 3 Google', result: 'Tỷ lệ chuyển đổi Lead đạt 4.9%' },
+          en: { brand: 'Saigon Hub Tech', tag: 'SEO Growth', title: '1.8M+ organic visits with 1,200+ Top 3 Google rankings', result: '4.9% Lead conversion rate' }
+        },
+        {
+          metric: '4.2M',
+          metricColor: 'text-indigo-600',
+          tagStyle: 'bg-indigo-50 text-indigo-600',
+          vi: { brand: 'VinaStyle Beauty', tag: 'Social Media', title: 'Chuỗi 30 video ngắn TikTok & Reels đạt 4.2 triệu lượt xem tự nhiên', result: 'Tăng 210% đơn hàng từ Social' },
+          en: { brand: 'VinaStyle Beauty', tag: 'Social Media', title: '30-video TikTok & Reels sprint generating 4.2M organic views', result: '+210% Social-driven orders' }
+        }
+      ];
+
+      const DEFAULT_ARTICLES = [
+        {
+          id: 'seo-trends',
+          categoryKey: 'seo',
+          tagStyle: 'text-teal-700 bg-teal-50',
+          vi: {
+            date: '12 Tháng 10, 2026',
+            category: 'SEO & Google',
+            title: 'Xu hướng SEO mới nhất',
+            excerpt: 'Tổng hợp những thay đổi cốt lõi trong thuật toán tìm kiếm mới...',
+            readTime: 5,
+            body: [
+              'Năm 2026 đánh dấu sự dịch chuyển mạnh mẽ sang tìm kiếm ngữ nghĩa (Semantic Search) và câu trả lời tổng hợp bởi AI. Các website muốn giữ vững thứ hạng cần tập trung vào trải nghiệm thực tế (E-E-A-T) và cấu trúc dữ liệu rõ ràng.',
+              'Ba ưu tiên quan trọng nhất hiện nay gồm: tối ưu tốc độ tải trang (INP & LCP), triển khai Schema JSON-LD liên kết thực thể (Entity Graph), và sản xuất nội dung chuyên sâu giải quyết trọn vẹn ý định tìm kiếm của người dùng.',
+              'Tại NEON MAKER, chúng tôi áp dụng quy trình kiểm toán SEO định kỳ mỗi 30 ngày giúp khách hàng duy trì đà tăng trưởng traffic ổn định ngay cả khi thuật toán cập nhật lớn.'
+            ]
+          },
+          en: {
+            date: 'Oct 12, 2026',
+            category: 'SEO & Google',
+            title: 'Latest SEO Trends',
+            excerpt: 'Key takeaways from the latest core search algorithm shifts...',
+            readTime: 5,
+            body: [
+              'Search in 2026 is defined by Semantic Search and AI-powered overviews. Winning brands focus on authentic experience (E-E-A-T) and machine-readable structured data.',
+              'Your top three priorities: Core Web Vitals speed, interconnected Schema JSON-LD entity graphs, and deep problem-solving content that satisfies full search intent.',
+              'At NEON MAKER, our 30-day audit cadence keeps client organic traffic resilient through every core update.'
+            ]
+          }
+        },
+        {
+          id: 'social-ads',
+          categoryKey: 'ads',
+          tagStyle: 'text-indigo-600 bg-indigo-50',
+          vi: {
+            date: '08 Tháng 10, 2026',
+            category: 'Quảng cáo',
+            title: 'Tối ưu quảng cáo Social',
+            excerpt: 'Bí quyết tối ưu hóa chi phí và tăng tỷ lệ chuyển đổi hiệu quả...',
+            readTime: 4,
+            body: [
+              'Chi phí quảng cáo trên Facebook và TikTok ngày càng cạnh tranh, khiến việc tối ưu Creative (hình ảnh & video 3 giây đầu) trở thành đòn bẩy quan trọng nhất để giảm CPA.',
+              'Thay vì chia nhỏ quá nhiều nhóm quảng cáo, hãy áp dụng cấu trúc tài khoản tinh gọn kết hợp Conversion API (CAPI) để thuật toán học nhanh hơn từ dữ liệu chuyển đổi thực tế.',
+              'Kết hợp thử nghiệm A/B ít nhất 3 góc tiếp cận nội dung mỗi tuần sẽ giúp bạn nhanh chóng tìm ra mẫu quảng cáo thắng lớn và mở rộng ngân sách an toàn.'
+            ]
+          },
+          en: {
+            date: 'Oct 08, 2026',
+            category: 'Paid Ads',
+            title: 'Optimizing Social Ads',
+            excerpt: 'Proven frameworks to cut acquisition costs and lift conversion rates...',
+            readTime: 4,
+            body: [
+              'As CPMs climb across Meta and TikTok, creative velocity and the first 3-second hook have become the primary levers for lowering CPA.',
+              'Consolidate ad sets and pair them with server-side Conversion API (CAPI) tracking so delivery algorithms optimize on high-quality revenue signals.',
+              'Testing at least 3 distinct creative angles weekly unlocks repeatable winners ready for profitable budget scaling.'
+            ]
+          }
+        },
+        {
+          id: 'marketing-strategy',
+          categoryKey: 'strategy',
+          tagStyle: 'text-brand-600 bg-brand-50',
+          vi: {
+            date: '02 Tháng 10, 2026',
+            category: 'Chiến lược',
+            title: 'Chiến lược Marketing',
+            excerpt: 'Cách thức xây dựng kế hoạch tiếp cận đa kênh đột phá doanh thu...',
+            readTime: 6,
+            body: [
+              'Một chiến lược Marketing đa kênh hiệu quả không nằm ở việc xuất hiện ở mọi nơi, mà ở việc đồng bộ điểm chạm đúng thời điểm khách hàng ra quyết định.',
+              'Hãy bắt đầu bằng việc phân bổ ngân sách theo mô hình 60/30/10: 60% cho các kênh tạo chuyển đổi trực tiếp (SEO, Search Ads), 30% cho nuôi dưỡng nhu cầu (Social, Video), và 10% thử nghiệm kênh mới.',
+              'Khi dữ liệu giữa đội Marketing và Sales được kết nối chặt chẽ, doanh nghiệp có thể tăng tỷ lệ chốt đơn trung bình từ 35% đến 60% mà không cần tăng ngân sách quảng cáo.'
+            ]
+          },
+          en: {
+            date: 'Oct 02, 2026',
+            category: 'Strategy',
+            title: 'Marketing Strategy',
+            excerpt: 'How to architect an omnichannel growth plan that drives revenue...',
+            readTime: 6,
+            body: [
+              'Effective omnichannel strategy is not about being everywhere—it is about orchestrating cohesive touchpoints right when buyers evaluate options.',
+              'Allocate budgets with a 60/30/10 discipline: 60% proven demand capture (SEO & Search), 30% demand generation (Social & Video), and 10% structured experiments.',
+              'Aligning Marketing and Sales attribution unlocks 35% to 60% higher close rates without inflating media spend.'
+            ]
+          }
+        },
+        {
+          id: 'local-seo-maps',
+          categoryKey: 'seo',
+          tagStyle: 'text-teal-700 bg-teal-50',
+          vi: {
+            date: '26 Tháng 09, 2026',
+            category: 'SEO & Google',
+            title: 'Bứt phá khách hàng với Local SEO & Google Maps',
+            excerpt: 'Hướng dẫn tối ưu Google Business Profile thu hút khách hàng quanh khu vực...',
+            readTime: 5,
+            body: [
+              'Hơn 72% người dùng tìm kiếm dịch vụ địa phương trên Google Maps sẽ ghé cửa hàng hoặc gọi điện ngay trong vòng 24 giờ.',
+              'Để đứng đầu Local Pack, hãy cập nhật bài đăng ưu đãi hàng tuần, tối ưu tên file ảnh chuẩn từ khóa địa phương và xây dựng quy trình xin đánh giá tự nhiên từ khách hàng hài lòng.',
+              'Kết hợp bài viết địa phương trên website sẽ giúp tín hiệu thực thể (Local Entity) của bạn vượt xa đối thủ trong khu vực.'
+            ]
+          },
+          en: {
+            date: 'Sep 26, 2026',
+            category: 'SEO & Google',
+            title: 'Winning Local Demand with Google Maps SEO',
+            excerpt: 'How to optimize your Google Business Profile for nearby high-intent buyers...',
+            readTime: 5,
+            body: [
+              'Over 72% of local searchers call or visit a business within 24 hours of discovering it on Google Maps.',
+              'Publish weekly updates, geotag and name images cleanly, and systematically collect authentic customer reviews.',
+              'Pairing GBP signals with localized landing pages creates a durable moat in your service area.'
+            ]
+          }
+        },
+        {
+          id: 'ga4-attribution',
+          categoryKey: 'strategy',
+          tagStyle: 'text-brand-600 bg-brand-50',
+          vi: {
+            date: '19 Tháng 09, 2026',
+            category: 'Chiến lược',
+            title: 'Đo lường chuyển đổi chuẩn xác với GA4 & Looker Studio',
+            excerpt: 'Xây dựng hệ thống báo cáo tự động giúp ban lãnh đạo ra quyết định nhanh...',
+            readTime: 7,
+            body: [
+              'Rất nhiều doanh nghiệp chi hàng trăm triệu tiền quảng cáo mỗi tháng nhưng không biết chính xác chiến dịch nào mang lại khách hàng thật.',
+              'Thiết lập các sự kiện chuyển đổi cốt lõi (Click gọi, Form tư vấn, Đặt hàng) trong GA4 và đẩy về Looker Studio giúp bạn nhìn thấy ROI từng kênh chỉ trong 10 giây.',
+              'Dữ liệu sạch là nền tảng để cắt bỏ lãng phí ngân sách và tập trung vào những chiến dịch sinh lời cao nhất.'
+            ]
+          },
+          en: {
+            date: 'Sep 19, 2026',
+            category: 'Strategy',
+            title: 'Accurate Attribution with GA4 & Looker Studio',
+            excerpt: 'Build automated executive dashboards for faster budget decisions...',
+            readTime: 7,
+            body: [
+              'Many companies spend heavily on ads without knowing which touchpoints actually close revenue.',
+              'Tracking core conversion events in GA4 and visualizing them in Looker Studio gives instant clarity on true channel ROI.',
+              'Clean attribution eliminates wasted spend and directs capital toward your highest-margin campaigns.'
+            ]
+          }
+        },
+        {
+          id: 'short-video-hooks',
+          categoryKey: 'ads',
+          tagStyle: 'text-indigo-600 bg-indigo-50',
+          vi: {
+            date: '11 Tháng 09, 2026',
+            category: 'Quảng cáo',
+            title: 'Công thức 3 giây mở đầu cho Video Quảng Cáo TikTok',
+            excerpt: 'Tăng 2.5 lần tỷ lệ xem hết video và giảm mạnh chi phí mỗi đơn hàng...',
+            readTime: 4,
+            body: [
+              'Trên TikTok và Reels, người xem quyết định lướt qua hay ở lại chỉ trong 1.5 đến 3 giây đầu tiên.',
+              'Hãy mở đầu bằng một vấn đề trực diện của khách hàng, con số gây bất ngờ hoặc hình ảnh chuyển động mạnh thay vì logo mở màn chậm chạp.',
+              'Kết hợp phụ đề nổi bật và lời kêu gọi hành động (CTA) rõ ràng ở giây thứ 15 sẽ cải thiện vượt bậc tỷ lệ nhấp (CTR).'
+            ]
+          },
+          en: {
+            date: 'Sep 11, 2026',
+            category: 'Paid Ads',
+            title: 'The 3-Second Hook Formula for TikTok Ads',
+            excerpt: 'Boost video completion by 2.5x and cut cost-per-order dramatically...',
+            readTime: 4,
+            body: [
+              'On TikTok and Reels, viewers decide whether to scroll past within the first 1.5 to 3 seconds.',
+              'Lead immediately with a sharp customer pain point, surprising metric, or visual pattern interrupt rather than a slow brand logo.',
+              'Pair bold captions with a clear CTA by second 15 to lift click-through rates consistently.'
+            ]
+          }
+        }
+      ];
+
+      let ARTICLES = DEFAULT_ARTICLES.map((a) => Object.assign({
+        status: 'published',
+        slug: a.id,
+        keyword: a.vi.category,
+        imageDataUrl: '',
+        imageAlt: a.vi.title,
+        imageFilename: a.id + '.webp',
+        seoScore: 92,
+        inlineImages: []
+      }, a));
+
+      try {
+        const storedPosts = JSON.parse(localStorage.getItem('neonmaker_cms_posts') || 'null');
+        if (Array.isArray(storedPosts) && storedPosts.length > 0) {
+          ARTICLES = storedPosts;
+        }
+      } catch (e) {}
+
+      function persistArticles() {
+        try {
+          localStorage.setItem('neonmaker_cms_posts', JSON.stringify(ARTICLES));
+        } catch (err) {
+          showToast(currentLang === 'vi'
+            ? 'Ảnh dung lượng lớn nên chỉ lưu tạm trong phiên hiện tại.'
+            : 'Image is large; saved for current session.');
+        }
+      }
+
+      function renderArticleThumbnail(art) {
+        if (art.imageDataUrl) {
+          const safeAlt = (art.imageAlt || art[currentLang].title || 'SEO Image').replace(/"/g, '&quot;');
+          return `<img src="${art.imageDataUrl}" alt="${safeAlt}" class="w-full h-full object-cover" />`;
+        }
+        return getArticleIllustration(art.id);
+      }
+
+      function formatRichArticleBody(paragraphs, inlineImages) {
+        const imgs = Array.isArray(inlineImages) ? inlineImages : [];
+        return paragraphs.map((raw) => {
+          const line = (raw || '').trim();
+          if (!line) return '';
+          const imgMatch = line.match(/^\[\[IMG:(\d+)\]\]$/);
+          if (imgMatch) {
+            const idx = parseInt(imgMatch[1], 10);
+            const found = imgs[idx];
+            if (found && found.dataUrl) {
+              const cap = (found.alt || '').replace(/</g, '&lt;');
+              return `<figure class="my-6 rounded-xl overflow-hidden border border-surface-border bg-surface-muted"><img src="${found.dataUrl}" alt="${cap}" class="w-full max-h-[420px] object-cover" />${cap ? `<figcaption class="px-4 py-2 text-xs text-ink-500 text-center">${cap}</figcaption>` : ''}</figure>`;
+            }
+            return '';
+          }
+          const esc = line
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/\*\*(.+?)\*\*/g, '<strong class="font-bold text-ink-900">$1</strong>');
+          if (esc.startsWith('### ')) {
+            return `<h3 class="text-xl font-bold text-ink-900 pt-3">${esc.slice(4)}</h3>`;
+          }
+          if (esc.startsWith('## ')) {
+            return `<h2 class="text-2xl font-extrabold text-ink-900 pt-4">${esc.slice(3)}</h2>`;
+          }
+          if (esc.startsWith('- ')) {
+            return `<div class="flex items-start gap-2.5 pl-1"><span class="w-1.5 h-1.5 rounded-full bg-brand-600 mt-2.5 shrink-0"></span><span>${esc.slice(2)}</span></div>`;
+          }
+          return `<p>${esc}</p>`;
+        }).join('');
+      }
+
+      const FAQS = [
+        {
+          vi: { q: 'Bao lâu thì chiến dịch SEO hoặc Marketing bắt đầu có kết quả?', a: 'Với quảng cáo Social/Google Ads, bạn sẽ thấy dữ liệu khách hàng ngay trong 7-14 ngày đầu. Với SEO tổng thể, lưu lượng tự nhiên thường tăng rõ rệt từ tháng thứ 2-3 và bứt phá mạnh từ tháng thứ 6.' },
+          en: { q: 'How soon will we see results from SEO or Paid Ads?', a: 'Paid Social and Search campaigns generate measurable leads within 7-14 days. Holistic SEO builds momentum by month 2-3 and compounds strongly by month 6.' }
+        },
+        {
+          vi: { q: 'NEON MAKER có cam kết KPI bằng hợp đồng không?', a: 'Có. Mọi gói dịch vụ đều có phụ lục KPI minh bạch về traffic, tỷ lệ chuyển đổi, số lượng lead hoặc ROAS mục tiêu kèm báo cáo thời gian thực.' },
+          en: { q: 'Do you commit to clear KPIs in the agreement?', a: 'Yes. Every engagement includes transparent KPI milestones for traffic, conversions, leads, or target ROAS backed by live dashboards.' }
+        },
+        {
+          vi: { q: 'Tôi có được nhận Audit miễn phí trước khi ký hợp đồng không?', a: 'Hoàn toàn miễn phí. Bạn chỉ cần gửi website hoặc fanpage ở form bên cạnh, đội ngũ chuyên gia sẽ phân tích và gửi đề xuất trong vòng 24 giờ.' },
+          en: { q: 'Can I get a free channel audit before committing?', a: 'Absolutely. Submit your website or social page in the form and our strategists will send a tailored audit within 24 hours.' }
+        }
+      ];
+
+      function getArticleIllustration(id) {
+        if (id === 'seo-trends' || id === 'local-seo-maps') {
+          return `
+            <svg viewBox="0 0 360 200" class="w-full h-full object-cover" aria-hidden="true">
+              <defs><linearGradient id="bgSeo" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F0FDF9"/><stop offset="100%" stop-color="#DBEAFE"/></linearGradient></defs>
+              <rect width="360" height="200" fill="url(#bgSeo)"/>
+              <rect x="0" y="162" width="360" height="38" fill="#0D9488" opacity="0.14"/>
+              <path d="M52 162 H308 L322 174 C324 176 322 179 318 179 H42 C38 179 36 176 38 174 Z" fill="#CBD5E1"/>
+              <rect x="150" y="166" width="60" height="4" rx="2" fill="#94A3B8"/>
+              <rect x="78" y="28" width="204" height="134" rx="10" fill="#0D1526"/>
+              <rect x="85" y="35" width="190" height="120" rx="6" fill="#FFFFFF"/>
+              <rect x="85" y="35" width="190" height="16" rx="4" fill="#1E5EFF"/>
+              <circle cx="95" cy="43" r="2.2" fill="#FFFFFF" opacity="0.9"/>
+              <circle cx="103" cy="43" r="2.2" fill="#FFFFFF" opacity="0.65"/>
+              <circle cx="111" cy="43" r="2.2" fill="#FFFFFF" opacity="0.4"/>
+              <rect x="92" y="58" width="36" height="88" rx="4" fill="#F4F7FB"/>
+              <rect x="97" y="65" width="26" height="4" rx="2" fill="#CBD5E1"/>
+              <rect x="97" y="74" width="20" height="4" rx="2" fill="#CBD5E1"/>
+              <rect x="97" y="83" width="24" height="4" rx="2" fill="#CBD5E1"/>
+              <rect x="135" y="58" width="76" height="48" rx="6" fill="#FCFDFF" stroke="#E5EAF2"/>
+              <polyline points="142,96 156,82 170,88 186,70 202,66" fill="none" stroke="#0D9488" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="202" cy="66" r="3.2" fill="#0D9488"/>
+              <rect x="218" y="58" width="50" height="48" rx="6" fill="#FCFDFF" stroke="#E5EAF2"/>
+              <rect x="225" y="86" width="7" height="14" rx="2" fill="#99F6E4"/>
+              <rect x="236" y="76" width="7" height="24" rx="2" fill="#5EEAD4"/>
+              <rect x="247" y="68" width="7" height="32" rx="2" fill="#0D9488"/>
+              <rect x="135" y="112" width="133" height="34" rx="6" fill="#F0F5FF"/>
+              <circle cx="154" cy="129" r="10" fill="none" stroke="#1E5EFF" stroke-width="3" stroke-dasharray="52 14"/>
+              <text x="154" y="132" text-anchor="middle" font-size="7.5" font-weight="800" fill="#1E5EFF">98</text>
+              <rect x="174" y="122" width="70" height="5" rx="2.5" fill="#93C5FD"/>
+              <rect x="174" y="132" width="46" height="4" rx="2" fill="#BFDBFE"/>
+            </svg>`;
+        }
+        if (id === 'social-ads' || id === 'short-video-hooks') {
+          return `
+            <svg viewBox="0 0 360 200" class="w-full h-full object-cover" aria-hidden="true">
+              <defs><linearGradient id="bgAds" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#818CF8"/><stop offset="100%" stop-color="#1E5EFF"/></linearGradient></defs>
+              <rect width="360" height="200" fill="url(#bgAds)"/>
+              <circle cx="70" cy="40" r="45" fill="#FFFFFF" opacity="0.1"/>
+              <circle cx="310" cy="160" r="60" fill="#FFFFFF" opacity="0.1"/>
+              <rect x="122" y="16" width="116" height="172" rx="18" fill="#0D1526"/>
+              <rect x="128" y="22" width="104" height="160" rx="13" fill="#FFFFFF"/>
+              <rect x="160" y="26" width="40" height="4" rx="2" fill="#CBD5E1"/>
+              <rect x="136" y="40" width="88" height="46" rx="8" fill="#EEF2FF"/>
+              <path d="M142 78 Q162 56 180 68 T218 48 L218 82 L142 82 Z" fill="#4F46E5" opacity="0.22"/>
+              <path d="M142 78 Q162 56 180 68 T218 48" fill="none" stroke="#4F46E5" stroke-width="2.5" stroke-linecap="round"/>
+              <rect x="136" y="94" width="40" height="36" rx="6" fill="#FCFDFF" stroke="#E5EAF2"/>
+              <rect x="184" y="94" width="40" height="36" rx="6" fill="#FCFDFF" stroke="#E5EAF2"/>
+              <text x="156" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="#4F46E5">4.9x</text>
+              <text x="156" y="124" text-anchor="middle" font-size="6.5" font-weight="600" fill="#64748B">ROAS</text>
+              <text x="204" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="#0D1526">10K</text>
+              <text x="204" y="124" text-anchor="middle" font-size="6.5" font-weight="600" fill="#64748B">LEADS</text>
+              <rect x="140" y="142" width="80" height="30" rx="6" fill="#F0F5FF"/>
+              <rect x="150" y="156" width="8" height="10" rx="2" fill="#A5B4FC"/>
+              <rect x="164" y="150" width="8" height="16" rx="2" fill="#818CF8"/>
+              <rect x="178" y="146" width="8" height="20" rx="2" fill="#6366F1"/>
+              <rect x="192" y="152" width="8" height="14" rx="2" fill="#818CF8"/>
+              <rect x="206" y="144" width="8" height="22" rx="2" fill="#1E5EFF"/>
+              <circle cx="90" cy="76" r="18" fill="#FFFFFF" opacity="0.95"/>
+              <path d="M90 71 C88 68 83 68 83 73 C83 77 90 81 90 81 C90 81 97 77 97 73 C97 68 92 68 90 71 Z" fill="#F43F5E"/>
+              <circle cx="272" cy="64" r="18" fill="#FFFFFF" opacity="0.95"/>
+              <path d="M266 64 L270 68 L279 59" fill="none" stroke="#0D9488" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="252" y="114" width="54" height="32" rx="8" fill="#FFFFFF" opacity="0.95"/>
+              <text x="279" y="134" text-anchor="middle" font-size="11" font-weight="800" fill="#4F46E5">+68%</text>
+            </svg>`;
+        }
+        return `
+          <svg viewBox="0 0 360 200" class="w-full h-full object-cover" aria-hidden="true">
+            <defs><linearGradient id="bgStrat" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFFBEB"/><stop offset="100%" stop-color="#E0EBFF"/></linearGradient></defs>
+            <rect width="360" height="200" fill="url(#bgStrat)"/>
+            <rect x="96" y="24" width="180" height="114" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+            <rect x="112" y="38" width="60" height="7" rx="3.5" fill="#E0EBFF"/>
+            <polyline points="116,112 146,92 174,100 208,68 248,50" fill="none" stroke="#1E5EFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <polygon points="248,50 236,48 244,59" fill="#1E5EFF"/>
+            <rect x="218" y="96" width="10" height="24" rx="2" fill="#C2D7FF"/>
+            <rect x="234" y="84" width="10" height="36" rx="2" fill="#6366F1" opacity="0.75"/>
+            <rect x="250" y="72" width="10" height="48" rx="2" fill="#1E5EFF"/>
+            <circle cx="72" cy="86" r="14" fill="#1E293B"/>
+            <path d="M46 154 C46 122 98 122 98 154 L94 188 H50 Z" fill="#1E5EFF"/>
+            <circle cx="294" cy="92" r="13" fill="#1E293B"/>
+            <path d="M270 156 C270 126 318 126 318 156 L314 188 H274 Z" fill="#4F46E5"/>
+            <rect x="34" y="162" width="292" height="12" rx="6" fill="#CBD5E1"/>
+            <rect x="112" y="144" width="44" height="18" rx="3" fill="#94A3B8"/>
+            <rect x="206" y="144" width="44" height="18" rx="3" fill="#94A3B8"/>
+          </svg>`;
+      }
+
+      // ==========================================
+      // STATE & HASH ROUTER
+      // ==========================================
+      let currentLang = 'vi';
+      let currentRoute = { page: 'home', param: null };
+      let activeNewsFilter = 'all';
+      let newsSearchQuery = '';
+      let billingCycle = 'monthly';
+      let currentChartRange = '9m';
+
+      try {
+        const savedLang = localStorage.getItem('neonmaker_lang');
+        if (savedLang === 'en' || savedLang === 'vi') currentLang = savedLang;
+      } catch (e) {}
+
+      function parseHash() {
+        const raw = (window.location.hash || '#/').replace(/^#\/?/, '');
+        const parts = raw.split('/').filter(Boolean);
+        if (parts.length === 0) return { page: 'home', param: null };
+        if (parts[0] === 'services' && parts[1]) return { page: 'service-detail', param: parts[1] };
+        if (parts[0] === 'services') return { page: 'services', param: null };
+        if (parts[0] === 'news' && parts[1]) return { page: 'article-detail', param: parts[1] };
+        if (parts[0] === 'news') return { page: 'news', param: null };
+        if (parts[0] === 'contact') return { page: 'contact', param: null };
+        return { page: 'home', param: null };
+      }
+
+      function renderRoute() {
+        currentRoute = parseHash();
+        document.querySelectorAll('.page-view').forEach((v) => v.classList.remove('active-page'));
+
+        const pageEl = document.getElementById(`page-${currentRoute.page}`) || document.getElementById('page-home');
+        pageEl.classList.add('active-page');
+
+        const topKey = currentRoute.page === 'service-detail'
+          ? 'services'
+          : currentRoute.page === 'article-detail'
+            ? 'news'
+            : currentRoute.page;
+
+        document.querySelectorAll('.nav-link').forEach((link) => {
+          link.classList.toggle('active', link.dataset.route === topKey);
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          const isAct = link.dataset.route === topKey;
+          link.className = isAct
+            ? 'route-link mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-semibold text-brand-600 bg-brand-50'
+            : 'route-link mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-medium text-ink-700 hover:bg-surface-muted';
+        });
+
+        if (currentRoute.page === 'service-detail') renderServiceDetailPage(currentRoute.param);
+        if (currentRoute.page === 'article-detail') renderArticleDetailPage(currentRoute.param);
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        document.getElementById('mobile-menu').classList.add('hidden');
+        lucide.createIcons();
+      }
+
+      // ==========================================
+      // HERO CHART
+      // ==========================================
+      const CHART_DATA = {
+        '9m': { badge: '+345%', labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'], values: [12, 18, 16, 25, 21, 31, 29, 36, 39] },
+        '12m': { badge: '+482%', labels: ['Jan', 'Mar', 'May', 'Jul', 'Sep', 'Nov', 'Dec'], values: [10, 17, 23, 28, 34, 38, 42] }
+      };
+
+      function renderHeroChart(range) {
+        currentChartRange = range;
+        const data = CHART_DATA[range];
+        const startX = 32, endX = 302, minY = 20, maxY = 110, maxVal = 44;
+        document.getElementById('hero-growth-val').textContent = data.badge;
+
+        const pts = data.values.map((v, i) => ({
+          x: startX + (i * (endX - startX)) / (data.values.length - 1),
+          y: maxY - (v / maxVal) * (maxY - minY),
+          v,
+          label: data.labels[i]
+        }));
+
+        let d = `M ${pts[0].x} ${pts[0].y}`;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const cpX = (pts[i].x + pts[i + 1].x) / 2;
+          d += ` C ${cpX} ${pts[i].y}, ${cpX} ${pts[i + 1].y}, ${pts[i + 1].x} ${pts[i + 1].y}`;
+        }
+        const areaD = `${d} L ${pts[pts.length - 1].x} ${maxY} L ${pts[0].x} ${maxY} Z`;
+
+        const lineEl = document.getElementById('chart-line-path');
+        const areaEl = document.getElementById('chart-area-path');
+        const pointsGroup = document.getElementById('chart-points-group');
+        const xLabelsGroup = document.getElementById('chart-x-labels');
+        const tooltip = document.getElementById('chart-tooltip');
+
+        lineEl.setAttribute('d', d);
+        areaEl.setAttribute('d', areaD);
+        lineEl.classList.remove('chart-path-animate');
+        void lineEl.offsetWidth;
+        lineEl.classList.add('chart-path-animate');
+
+        pointsGroup.innerHTML = '';
+        xLabelsGroup.innerHTML = '';
+
+        pts.forEach((p) => {
+          const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          circle.setAttribute('cx', p.x.toFixed(1));
+          circle.setAttribute('cy', p.y.toFixed(1));
+          circle.setAttribute('r', '4');
+          circle.setAttribute('fill', '#FFFFFF');
+          circle.setAttribute('stroke', '#1E5EFF');
+          circle.setAttribute('stroke-width', '2.2');
+          circle.classList.add('chart-point');
+          circle.addEventListener('mouseenter', () => {
+            tooltip.textContent = `${p.label}: +${p.v * 9}% ROI`;
+            tooltip.classList.remove('hidden');
+          });
+          circle.addEventListener('mouseleave', () => tooltip.classList.add('hidden'));
+          pointsGroup.appendChild(circle);
+
+          const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          text.setAttribute('x', p.x.toFixed(1));
+          text.setAttribute('y', '128');
+          text.textContent = p.label;
+          xLabelsGroup.appendChild(text);
+        });
+
+        document.querySelectorAll('.chart-range-btn').forEach((btn) => {
+          const active = btn.dataset.range === range;
+          btn.className = active
+            ? 'chart-range-btn px-2.5 py-0.5 rounded-md text-[10px] font-semibold bg-white/25 text-white transition-colors'
+            : 'chart-range-btn px-2.5 py-0.5 rounded-md text-[10px] font-semibold text-white/75 hover:bg-white/15 transition-colors';
+        });
+      }
+
+      // ==========================================
+      // INNER PAGE RENDERERS
+      // ==========================================
+      function renderServicesPageContent() {
+        const t = I18N[currentLang];
+        document.getElementById('services-full-grid').innerHTML = SERVICES.map((srv) => {
+          const item = srv[currentLang];
+          return `
+            <article class="unified-card bg-white rounded-2xl p-8 border border-surface-border shadow-card flex flex-col justify-between">
+              <div>
+                <div class="w-12 h-12 rounded-xl ${srv.iconBg} flex items-center justify-center mb-6">
+                  <i data-lucide="${srv.icon}" class="w-6 h-6"></i>
+                </div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full ${srv.badgeStyle} text-[11px] font-bold mb-2.5">${item.kpi}</span>
+                <h3 class="text-xl font-bold text-ink-900 mb-3">${item.title}</h3>
+                <p class="text-[15px] text-ink-500 leading-relaxed mb-6">${item.desc}</p>
+              </div>
+              <a href="#/services/${srv.id}" class="group inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700 w-fit">
+                <span>${t.learn_more}</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"></i>
+              </a>
+            </article>
+          `;
+        }).join('');
+
+        document.getElementById('process-grid').innerHTML = PROCESS_STEPS.map((st) => {
+          const item = st[currentLang];
+          return `
+            <div class="unified-card bg-white rounded-2xl p-6 border border-surface-border shadow-card">
+              <div class="inline-flex items-center justify-center w-10 h-10 rounded-xl ${st.accent} font-display text-sm font-extrabold mb-4">${st.step}</div>
+              <h3 class="text-lg font-bold text-ink-900 mb-2">${item.title}</h3>
+              <p class="text-sm text-ink-500 leading-relaxed">${item.desc}</p>
+            </div>
+          `;
+        }).join('');
+
+        renderPricing();
+
+        document.getElementById('cases-grid').innerHTML = CASE_STUDIES.map((cs) => {
+          const item = cs[currentLang];
+          return `
+            <div class="unified-card bg-white rounded-2xl p-7 border border-surface-border shadow-card flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-xs font-bold text-ink-500 uppercase tracking-wider">${item.brand}</span>
+                  <span class="px-2.5 py-0.5 rounded-full ${cs.tagStyle} text-[11px] font-bold">${item.tag}</span>
+                </div>
+                <div class="font-display text-4xl font-extrabold ${cs.metricColor} mb-3">${cs.metric}</div>
+                <h3 class="text-base font-bold text-ink-900 leading-snug mb-3">${item.title}</h3>
+              </div>
+              <div class="pt-4 border-t border-surface-border/70 text-xs font-semibold text-teal-600">${item.result}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderPricing() {
+        const t = I18N[currentLang];
+        document.getElementById('pricing-grid').innerHTML = PRICING.map((plan) => {
+          const item = plan[currentLang];
+          const price = currentLang === 'vi'
+            ? (billingCycle === 'monthly' ? plan.monthly : plan.quarterly)
+            : (billingCycle === 'monthly' ? plan.monthlyEn : plan.quarterlyEn);
+          const per = currentLang === 'vi' ? '/tháng' : '/mo';
+
+          return `
+            <div class="unified-card rounded-2xl p-7 flex flex-col justify-between ${
+              plan.popular
+                ? 'midnight-surface text-white border border-brand-500/40 shadow-xl relative'
+                : 'bg-white text-ink-900 border border-surface-border shadow-card'
+            }">
+              <div>
+                ${plan.popular ? `<span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30 text-[11px] font-bold uppercase tracking-wider mb-4">${currentLang === 'vi' ? 'Phổ biến nhất' : 'Most Popular'}</span>` : ''}
+                <h3 class="text-xl font-extrabold mb-1.5">${item.name}</h3>
+                <p class="text-sm ${plan.popular ? 'text-slate-300' : 'text-ink-500'} mb-6">${item.desc}</p>
+                <div class="mb-6 pb-6 border-b ${plan.popular ? 'border-white/10' : 'border-surface-border/80'}">
+                  <span class="font-display text-3xl font-extrabold">${price}</span>
+                  <span class="text-xs font-medium ${plan.popular ? 'text-slate-400' : 'text-ink-500'}">${per}</span>
+                </div>
+                <ul class="space-y-3 mb-8 text-sm ${plan.popular ? 'text-slate-200' : 'text-ink-700'}">
+                  ${item.features.map((f) => `
+                    <li class="flex items-start gap-2.5">
+                      <span class="w-5 h-5 rounded-full ${plan.popular ? 'bg-teal-400/20 text-teal-300' : 'bg-teal-50 text-teal-600'} flex items-center justify-center shrink-0 mt-0.5">
+                        <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                      </span>
+                      <span>${f}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+              <button type="button" data-plan-name="${item.name}" class="select-plan-btn w-full py-3 rounded-xl text-sm font-semibold transition-all ${
+                plan.popular
+                  ? 'btn-primary text-white'
+                  : 'bg-brand-50 hover:bg-brand-100 text-brand-600'
+              }">
+                ${t.cta_register_service}
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.select-plan-btn').forEach((btn) => {
+          btn.addEventListener('click', () => openModal('consult-modal'));
+        });
+
+        const mBtn = document.getElementById('billing-monthly');
+        const qBtn = document.getElementById('billing-quarterly');
+        if (billingCycle === 'monthly') {
+          mBtn.className = 'billing-btn px-4 py-2 rounded-lg text-xs font-bold bg-white text-ink-900 shadow-sm transition-all';
+          qBtn.className = 'billing-btn px-4 py-2 rounded-lg text-xs font-bold text-ink-500 hover:text-ink-900 transition-all';
+        } else {
+          qBtn.className = 'billing-btn px-4 py-2 rounded-lg text-xs font-bold bg-white text-ink-900 shadow-sm transition-all';
+          mBtn.className = 'billing-btn px-4 py-2 rounded-lg text-xs font-bold text-ink-500 hover:text-ink-900 transition-all';
+        }
+        lucide.createIcons();
+      }
+
+      function renderServiceDetailPage(serviceId) {
+        const srv = SERVICES.find((s) => s.id === serviceId) || SERVICES[0];
+        const item = srv[currentLang];
+        const t = I18N[currentLang];
+        const others = SERVICES.filter((s) => s.id !== srv.id);
+
+        document.getElementById('service-detail-container').innerHTML = `
+          <section class="inner-hero-mesh py-14 lg:py-20 border-b border-surface-border">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="flex items-center gap-2 text-xs font-semibold text-ink-500 mb-6">
+                <a href="#/" class="hover:text-brand-600">${t.nav_home}</a>
+                <span>/</span>
+                <a href="#/services" class="hover:text-brand-600">${t.nav_services}</a>
+                <span>/</span>
+                <span class="text-brand-600">${item.title}</span>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:items-center gap-5 mb-6">
+                <div class="w-16 h-16 rounded-2xl ${srv.iconBg} flex items-center justify-center shrink-0">
+                  <i data-lucide="${srv.icon}" class="w-8 h-8"></i>
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 mb-2">
+                    <span class="px-3 py-1 rounded-full ${srv.badgeStyle} text-xs font-bold">${item.kpi}</span>
+                    <span class="px-3 py-1 rounded-full bg-white border border-surface-border text-ink-700 text-xs font-semibold">${item.timeline}</span>
+                  </div>
+                  <h1 class="text-3xl sm:text-4xl font-extrabold text-ink-900">${item.title}</h1>
+                </div>
+              </div>
+              <p class="text-base sm:text-lg text-ink-500 leading-relaxed max-w-3xl">${item.details}</p>
+            </div>
+          </section>
+
+          <section class="py-14 lg:py-18 bg-surface">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
+              <div class="lg:col-span-7 space-y-6">
+                <h2 class="text-xl font-extrabold text-ink-900">${t.deliverables_label}</h2>
+                <div class="space-y-3.5">
+                  ${item.bullets.map((b, i) => `
+                    <div class="flex items-start gap-3.5 p-4 rounded-xl bg-white border border-surface-border shadow-card">
+                      <span class="w-7 h-7 rounded-lg bg-brand-50 text-brand-600 font-display text-xs font-extrabold flex items-center justify-center shrink-0">0${i + 1}</span>
+                      <p class="text-sm sm:text-[15px] text-ink-700 font-medium leading-relaxed">${b}</p>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="lg:col-span-5">
+                <div class="midnight-surface text-white rounded-2xl p-7 shadow-xl sticky top-24 space-y-5 border border-white/10">
+                  <h3 class="text-xl font-bold">${t.modal_consult_title}</h3>
+                  <p class="text-sm text-slate-300 leading-relaxed">${t.modal_consult_desc}</p>
+                  <button type="button" id="sd-book-btn" class="btn-primary w-full py-3.5 rounded-xl text-white text-sm font-bold">
+                    ${t.cta_register_service}
+                  </button>
+                  <a href="#/services" class="block text-center text-xs font-semibold text-slate-400 hover:text-white transition-colors">
+                    ← ${t.back_to_services}
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 pt-12 border-t border-surface-border">
+              <h3 class="text-lg font-bold text-ink-900 mb-5">${currentLang === 'vi' ? 'Các dịch vụ khác' : 'Other Services'}</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                ${others.map((o) => `
+                  <a href="#/services/${o.id}" class="unified-card p-6 rounded-2xl bg-white border border-surface-border shadow-card flex items-center justify-between gap-4">
+                    <div>
+                      <div class="text-base font-bold text-ink-900 mb-1">${o[currentLang].title}</div>
+                      <div class="text-xs text-ink-500">${o[currentLang].kpi}</div>
+                    </div>
+                    <i data-lucide="arrow-right" class="w-5 h-5 text-brand-600 shrink-0"></i>
+                  </a>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+        `;
+
+        document.getElementById('sd-book-btn').addEventListener('click', () => {
+          const select = document.getElementById('m-service');
+          if (select) select.value = srv.vi.title;
+          openModal('consult-modal');
+        });
+      }
+
+      function renderNewsFilters() {
+        const t = I18N[currentLang];
+        const filters = [
+          { key: 'all', label: t.filter_all },
+          { key: 'seo', label: 'SEO & Google' },
+          { key: 'ads', label: currentLang === 'vi' ? 'Quảng cáo' : 'Paid Ads' },
+          { key: 'strategy', label: currentLang === 'vi' ? 'Chiến lược' : 'Strategy' }
+        ];
+
+        document.getElementById('news-page-filters').innerHTML = filters.map((f) => {
+          const isActive = f.key === activeNewsFilter;
+          return `
+            <button type="button" data-filter="${f.key}" class="news-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 ${
+              isActive
+                ? 'bg-brand-600 text-white shadow-sm shadow-brand-600/25'
+                : 'bg-white text-ink-700 border border-surface-border hover:border-brand-300 hover:text-brand-600'
+            }">
+              ${f.label}
+            </button>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.news-filter-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeNewsFilter = btn.dataset.filter;
+            renderNewsFilters();
+            renderNewsLists();
+          });
+        });
+      }
+
+      function renderNewsLists() {
+        const t = I18N[currentLang];
+        const published = ARTICLES.filter((a) => a.status !== 'draft');
+        const feat = published[0] || ARTICLES[0];
+        const fItem = feat[currentLang];
+        document.getElementById('featured-article-box').innerHTML = `
+          <a href="#/news/${feat.id}" class="unified-card grid grid-cols-1 lg:grid-cols-12 rounded-2xl overflow-hidden bg-white border border-surface-border shadow-card">
+            <div class="lg:col-span-6 aspect-[16/10] lg:aspect-auto bg-surface-muted">
+              ${renderArticleThumbnail(feat)}
+            </div>
+            <div class="lg:col-span-6 p-7 sm:p-9 flex flex-col justify-center">
+              <div class="flex items-center gap-3 text-xs mb-3">
+                <span class="px-2.5 py-1 rounded-full bg-brand-600 text-white font-bold tracking-wider">${t.featured_label}</span>
+                <span class="text-ink-500 font-medium">${fItem.date}</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-ink-900 mb-3">${fItem.title}</h2>
+              <p class="text-ink-500 text-sm sm:text-base leading-relaxed mb-5">${fItem.body[0]}</p>
+              <span class="inline-flex items-center gap-1.5 text-sm font-bold text-brand-600">
+                ${t.read_article} <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </span>
+            </div>
+          </a>
+        `;
+
+        const q = newsSearchQuery.trim().toLowerCase();
+        const filteredAll = published.filter((a) => {
+          const matchCat = activeNewsFilter === 'all' || a.categoryKey === activeNewsFilter;
+          const item = a[currentLang];
+          const matchQ = !q || item.title.toLowerCase().includes(q) || item.excerpt.toLowerCase().includes(q) || item.category.toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+
+        const gridAll = document.getElementById('news-page-grid');
+        const emptyState = document.getElementById('news-empty-state');
+        if (filteredAll.length === 0) {
+          gridAll.innerHTML = '';
+          emptyState.classList.remove('hidden');
+        } else {
+          emptyState.classList.add('hidden');
+          gridAll.innerHTML = filteredAll.map((art) => buildArticleCard(art)).join('');
+        }
+        lucide.createIcons();
+      }
+
+      function buildArticleCard(art) {
+        const item = art[currentLang];
+        return `
+          <a href="#/news/${art.id}" class="unified-card bg-white rounded-2xl border border-surface-border shadow-card overflow-hidden flex flex-col">
+            <div class="aspect-[16/10] w-full overflow-hidden bg-surface-muted border-b border-surface-border/70">
+              ${renderArticleThumbnail(art)}
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <div class="flex items-center justify-between gap-2 text-xs mb-3">
+                <span class="text-ink-500 font-medium">${item.date}</span>
+                <span class="px-2 py-0.5 rounded-full font-semibold ${art.tagStyle}">${item.category}</span>
+              </div>
+              <h3 class="text-lg font-bold text-ink-900 mb-2.5">${item.title}</h3>
+              <p class="text-sm text-ink-500 leading-relaxed flex-1">${item.excerpt}</p>
+            </div>
+          </a>
+        `;
+      }
+
+      function renderArticleDetailPage(articleId) {
+        const art = ARTICLES.find((a) => a.id === articleId) || ARTICLES[0];
+        const item = art[currentLang];
+        const t = I18N[currentLang];
+        const related = ARTICLES.filter((a) => a.id !== art.id).slice(0, 3);
+
+        document.getElementById('article-detail-container').innerHTML = `
+          <article class="py-12 lg:py-16 bg-surface">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="flex items-center gap-2 text-xs font-semibold text-ink-500 mb-6">
+                <a href="#/" class="hover:text-brand-600">${t.nav_home}</a>
+                <span>/</span>
+                <a href="#/news" class="hover:text-brand-600">${t.nav_news}</a>
+                <span>/</span>
+                <span class="text-brand-600 truncate">${item.title}</span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3 text-xs mb-4">
+                <span class="px-3 py-1 rounded-full font-bold ${art.tagStyle}">${item.category}</span>
+                <span class="text-ink-500 font-medium">${item.date}</span>
+                <span class="text-slate-400">• ${item.readTime} ${t.read_time_suffix}</span>
+              </div>
+
+              <h1 class="text-3xl sm:text-4xl font-extrabold text-ink-900 leading-tight mb-6">${item.title}</h1>
+
+              <div class="rounded-2xl overflow-hidden border border-surface-border shadow-soft mb-8 aspect-[16/9]">
+                ${renderArticleThumbnail(art)}
+              </div>
+
+              <div class="space-y-4 text-base sm:text-[17px] text-ink-700 leading-relaxed mb-10">
+                ${formatRichArticleBody(item.body, art.inlineImages)}
+              </div>
+
+              <div class="p-6 rounded-2xl bg-brand-50/80 border border-brand-200/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-12">
+                <div>
+                  <h3 class="text-base font-bold text-ink-900">${currentLang === 'vi' ? 'Muốn áp dụng chiến lược này cho doanh nghiệp của bạn?' : 'Want to apply this playbook to your brand?'}</h3>
+                  <p class="text-sm text-ink-500 mt-0.5">${t.modal_consult_desc}</p>
+                </div>
+                <button type="button" id="article-page-cta" class="btn-primary px-5 py-2.5 rounded-xl text-white text-sm font-semibold shrink-0">
+                  ${t.nav_cta}
+                </button>
+              </div>
+
+              <div class="flex items-center justify-between pb-10 border-b border-surface-border">
+                <a href="#/news" class="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-700 hover:text-brand-600">
+                  <i data-lucide="arrow-left" class="w-4 h-4"></i> ${t.back_to_news}
+                </a>
+                <button type="button" id="share-article-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-surface-border bg-white text-xs font-semibold text-ink-700 hover:text-brand-600 hover:border-brand-200 transition-colors">
+                  <i data-lucide="share-2" class="w-3.5 h-3.5"></i> ${currentLang === 'vi' ? 'Sao chép liên kết' : 'Copy Link'}
+                </button>
+              </div>
+
+              <div class="pt-10">
+                <h2 class="text-xl font-extrabold text-ink-900 mb-6">${t.related_articles}</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                  ${related.map((r) => buildArticleCard(r)).join('')}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+
+        document.getElementById('article-page-cta').addEventListener('click', () => openModal('consult-modal'));
+        document.getElementById('share-article-btn').addEventListener('click', () => copyText(window.location.href));
+      }
+
+      function renderFaq() {
+        document.getElementById('faq-list').innerHTML = FAQS.map((f, idx) => {
+          const item = f[currentLang];
+          return `
+            <div class="faq-item py-3.5 ${idx === 0 ? 'open' : ''}">
+              <button type="button" class="faq-toggle w-full flex items-center justify-between gap-3 text-left text-sm font-bold text-ink-900 hover:text-brand-600 transition-colors">
+                <span>${item.q}</span>
+                <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-slate-400 shrink-0 transition-transform duration-300"></i>
+              </button>
+              <div class="faq-content">
+                <p class="text-sm text-ink-500 leading-relaxed pt-2.5">${item.a}</p>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.faq-toggle').forEach((btn) => {
+          btn.addEventListener('click', () => btn.parentElement.classList.toggle('open'));
+        });
+      }
+
+      // ==========================================
+      // MODALS, TOAST, COPY & LANGUAGE
+      // ==========================================
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const container = document.getElementById('toast-container');
+        document.getElementById('toast-message').textContent = msg;
+        container.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          container.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+        }, 3600);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(I18N[currentLang].toast_copied)).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        showToast(I18N[currentLang].toast_copied);
+      }
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        try { localStorage.setItem('neonmaker_lang', lang); } catch (e) {}
+
+        const t = I18N[lang];
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (t[key]) el.textContent = t[key];
+        });
+
+        const vnBtn = document.getElementById('lang-vn');
+        const enBtn = document.getElementById('lang-en');
+        const mobBtn = document.getElementById('mobile-lang-toggle');
+        if (lang === 'vi') {
+          vnBtn.className = 'lang-btn text-ink-900 font-bold transition-colors';
+          enBtn.className = 'lang-btn text-slate-400 hover:text-ink-700 transition-colors';
+          mobBtn.textContent = 'VN';
+        } else {
+          enBtn.className = 'lang-btn text-ink-900 font-bold transition-colors';
+          vnBtn.className = 'lang-btn text-slate-400 hover:text-ink-700 transition-colors';
+          mobBtn.textContent = 'EN';
+        }
+
+        renderServicesPageContent();
+        renderNewsFilters();
+        renderNewsLists();
+        renderFaq();
+        if (currentRoute.page === 'service-detail') renderServiceDetailPage(currentRoute.param);
+        if (currentRoute.page === 'article-detail') renderArticleDetailPage(currentRoute.param);
+        lucide.createIcons();
+      }
+
+      function bindEvents() {
+        window.addEventListener('hashchange', renderRoute);
+
+        window.addEventListener('scroll', () => {
+          const scrollTop = window.scrollY;
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+          document.getElementById('scroll-progress').style.width = `${Math.min(100, Math.max(0, pct))}%`;
+          document.getElementById('main-header').classList.toggle('shadow-sm', scrollTop > 12);
+        }, { passive: true });
+
+        document.getElementById('lang-vn').addEventListener('click', () => applyLanguage('vi'));
+        document.getElementById('lang-en').addEventListener('click', () => applyLanguage('en'));
+        document.getElementById('mobile-lang-toggle').addEventListener('click', () => applyLanguage(currentLang === 'vi' ? 'en' : 'vi'));
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+          document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        document.getElementById('header-cta-btn').addEventListener('click', () => openModal('consult-modal'));
+        document.getElementById('mobile-cta-btn').addEventListener('click', () => {
+          document.getElementById('mobile-menu').classList.add('hidden');
+          openModal('consult-modal');
+        });
+
+        document.querySelectorAll('.chart-range-btn').forEach((btn) => {
+          btn.addEventListener('click', () => renderHeroChart(btn.dataset.range));
+        });
+
+        document.getElementById('billing-monthly').addEventListener('click', () => {
+          billingCycle = 'monthly';
+          renderPricing();
+        });
+        document.getElementById('billing-quarterly').addEventListener('click', () => {
+          billingCycle = 'quarterly';
+          renderPricing();
+        });
+
+        document.getElementById('news-search-input').addEventListener('input', (e) => {
+          newsSearchQuery = e.target.value;
+          renderNewsLists();
+        });
+
+        document.querySelectorAll('.copy-btn').forEach((btn) => {
+          btn.addEventListener('click', () => copyText(btn.dataset.copy));
+        });
+
+        document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+          btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+        });
+        document.querySelectorAll('.modal-overlay').forEach((overlay) => {
+          overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) closeModal(overlay.id);
+          });
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeModal('consult-modal');
+        });
+
+        function handleForm(form, closeAfter) {
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            try {
+              const leads = JSON.parse(localStorage.getItem('neonmaker_leads') || '[]');
+              leads.push({ submittedAt: new Date().toISOString() });
+              localStorage.setItem('neonmaker_leads', JSON.stringify(leads));
+            } catch (err) {}
+            form.reset();
+            if (closeAfter) closeModal('consult-modal');
+            showToast(I18N[currentLang].toast_success);
+          });
+        }
+        handleForm(document.getElementById('inline-contact-form'), false);
+        handleForm(document.getElementById('modal-consult-form'), true);
+      }
+
+      // ==========================================
+      // FLOATING CHAT BUBBLE (ZALO, MESSENGER, GMAIL)
+      // ==========================================
+      let chatConfig = {
+        zalo: '02899998868',
+        mess: 'https://m.me/neonmaker.vn',
+        gmail: 'hello@neonmaker.vn'
+      };
+      try {
+        const savedChat = JSON.parse(localStorage.getItem('neonmaker_chat_cfg') || 'null');
+        if (savedChat && typeof savedChat === 'object') {
+          chatConfig = Object.assign(chatConfig, savedChat);
+        }
+      } catch (e) {}
+
+      function normalizeZaloUrl(val) {
+        const clean = (val || '').trim();
+        if (!clean) return 'https://zalo.me/02899998868';
+        if (clean.startsWith('http://') || clean.startsWith('https://')) return clean;
+        return 'https://zalo.me/' + clean.replace(/\s+/g, '');
+      }
+      function normalizeMessUrl(val) {
+        const clean = (val || '').trim();
+        if (!clean) return 'https://m.me/neonmaker.vn';
+        if (clean.startsWith('http://') || clean.startsWith('https://')) return clean;
+        return 'https://m.me/' + clean.replace(/^@/, '');
+      }
+
+      function applyChatConfig() {
+        const zaloUrl = normalizeZaloUrl(chatConfig.zalo);
+        const messUrl = normalizeMessUrl(chatConfig.mess);
+        const gmail = (chatConfig.gmail || 'hello@neonmaker.vn').trim();
+
+        document.getElementById('chat-link-zalo').href = zaloUrl;
+        document.getElementById('chat-zalo-label').textContent = chatConfig.zalo || 'Zalo';
+        document.getElementById('chat-link-mess').href = messUrl;
+        document.getElementById('chat-mess-label').textContent = messUrl.replace(/^https?:\/\//, '');
+        document.getElementById('chat-link-gmail').href = 'mailto:' + gmail + '?subject=' + encodeURIComponent('Tư vấn dịch vụ NEON MAKER');
+        document.getElementById('chat-gmail-label').textContent = gmail;
+
+
+      }
+
+      function initChatBubble() {
+        applyChatConfig();
+        const trigger = document.getElementById('chat-bubble-trigger');
+        const popover = document.getElementById('chat-popover');
+        const iconOpen = document.getElementById('chat-icon-open');
+        const iconClose = document.getElementById('chat-icon-close');
+        function setChatOpen(isOpen) {
+          popover.classList.toggle('open', isOpen);
+          trigger.setAttribute('aria-expanded', String(isOpen));
+          iconOpen.classList.toggle('hidden', isOpen);
+          iconClose.classList.toggle('hidden', !isOpen);
+          iconClose.classList.toggle('flex', isOpen);
+        }
+
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setChatOpen(!popover.classList.contains('open'));
+        });
+
+        document.addEventListener('click', (e) => {
+          const widget = document.getElementById('floating-chat-widget');
+          if (popover.classList.contains('open') && widget && !widget.contains(e.target)) {
+            setChatOpen(false);
+          }
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && popover.classList.contains('open')) setChatOpen(false);
+        });
+
+        document.getElementById('chat-copy-gmail').addEventListener('click', () => {
+          copyText(chatConfig.gmail || 'hello@neonmaker.vn');
+        });
+
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        applyLanguage(currentLang);
+        renderHeroChart('9m');
+        bindEvents();
+        initChatBubble();
+        renderRoute();
+      });
+    })();
+  </script>
+</body>
+</html>
